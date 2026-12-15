@@ -1,0 +1,3946 @@
+<!DOCTYPE html>
+<html lang="es" data-bg-video="off">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>New Power - Xatframe</title>
+  <link rel="icon" type="image/png" sizes="16x16" href="https://raw.githubusercontent.com/eamxat/Images/refs/heads/main/newfavicon.png">
+  <link rel="shortcut icon" type="image/png" href="https://raw.githubusercontent.com/eamxat/Images/refs/heads/main/newfavicon.png">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    /* Aplica la apariencia guardada antes del primer render (evita parpadeo) */
+    try {
+      var _a = JSON.parse(localStorage.getItem('xatframe-appearance') || 'null');
+      if (_a) {
+        if (_a.theme === 'light') document.documentElement.setAttribute('data-theme', 'light');
+        if (_a.glass) document.documentElement.style.setProperty('--g', String(_a.glass / 100));
+      }
+    } catch (e) {}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* Fondo sólido oscuro con video de fondo (sin transparencia en el lienzo) */
+    :root, html, body {
+        color-scheme: normal !important;
+        background: #08082e !important;
+        background-color: #08082e !important;
+    }
+    html[data-bg-video="off"],
+    html[data-bg-video="off"] body {
+        background: rgba(0, 0, 0, 0) !important;
+        background-color: transparent !important;
+    }
+
+    @keyframes pulse-slow {
+      0%, 100% { opacity: 1; }
+      50% { opacity: .5; }
+    }
+    .animate-pulse-slow {
+      animation: pulse-slow 2.5s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
+
+    @keyframes new-sparkle-top {
+      0%, 60%, 100% {
+        opacity: 0;
+        transform: scale(0.2) rotate(0deg);
+        filter: drop-shadow(0 0 0px rgba(255, 255, 255, 0));
+      }
+      70% {
+        opacity: 1;
+        transform: scale(1.1) rotate(25deg);
+        filter: drop-shadow(0 0 8px rgba(255, 250, 210, 0.95)) brightness(1.3);
+      }
+      76% {
+        opacity: 0.55;
+        transform: scale(0.75) rotate(40deg);
+        filter: drop-shadow(0 0 4px rgba(255, 240, 180, 0.6));
+      }
+      82% {
+        opacity: 0.95;
+        transform: scale(1) rotate(55deg);
+        filter: drop-shadow(0 0 7px rgba(255, 255, 255, 0.9)) brightness(1.2);
+      }
+      92% {
+        opacity: 0;
+        transform: scale(0.25) rotate(80deg);
+        filter: drop-shadow(0 0 0px rgba(255, 255, 255, 0));
+      }
+    }
+    @keyframes new-sparkle-bottom {
+      0%, 20%, 100% {
+        opacity: 0;
+        transform: scale(0.2) rotate(0deg);
+        filter: drop-shadow(0 0 0px rgba(255, 255, 255, 0));
+      }
+      30% {
+        opacity: 0.95;
+        transform: scale(1.05) rotate(-25deg);
+        filter: drop-shadow(0 0 8px rgba(255, 250, 210, 0.9)) brightness(1.25);
+      }
+      36% {
+        opacity: 0.45;
+        transform: scale(0.7) rotate(-40deg);
+        filter: drop-shadow(0 0 3px rgba(255, 240, 180, 0.5));
+      }
+      42% {
+        opacity: 0.85;
+        transform: scale(0.95) rotate(-55deg);
+        filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.85)) brightness(1.15);
+      }
+      52% {
+        opacity: 0;
+        transform: scale(0.2) rotate(-75deg);
+        filter: drop-shadow(0 0 0px rgba(255, 255, 255, 0));
+      }
+    }
+    .animate-new-sparkle-top {
+      animation: new-sparkle-top 5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    }
+    .animate-new-sparkle-bottom {
+      animation: new-sparkle-bottom 5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    }
+
+    /* Efecto de brillo de cristal recién pulido sobre el icono New */
+    @keyframes new-crystal-polish {
+      0%, 22%, 52%, 62%, 92%, 100% {
+        filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.1)) brightness(1) contrast(1);
+      }
+      30%, 40% {
+        filter: drop-shadow(0 0 9px rgba(255, 248, 200, 0.25)) brightness(1.07) contrast(1.02);
+      }
+      70%, 80% {
+        filter: drop-shadow(0 0 10px rgba(255, 252, 220, 0.30)) brightness(1.09) contrast(1.03);
+      }
+    }
+    @keyframes new-glass-sheen {
+      0%, 20% {
+        background-position: 180% 180%;
+        opacity: 0;
+      }
+      25% {
+        opacity: 0.45;
+      }
+      44% {
+        background-position: -60% -60%;
+        opacity: 0;
+      }
+      60% {
+        background-position: 180% 180%;
+        opacity: 0;
+      }
+      65% {
+        opacity: 0.55;
+      }
+      85% {
+        background-position: -60% -60%;
+        opacity: 0;
+      }
+      100% {
+        background-position: -60% -60%;
+        opacity: 0;
+      }
+    }
+    .new-crystal-icon {
+      animation: new-crystal-polish 5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    }
+    .new-crystal-sheen {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(
+        125deg,
+        rgba(255, 255, 255, 0) 35%,
+        rgba(255, 255, 255, 0.12) 45%,
+        rgba(255, 255, 255, 0.55) 50%,
+        rgba(255, 255, 255, 0.12) 55%,
+        rgba(255, 255, 255, 0) 65%
+      );
+      background-size: 240% 240%;
+      -webkit-mask-image: url('https://raw.githubusercontent.com/eamxat/Images/cbdc25a3781998d3c1a442304a77968cc264ad4f/Newicon.svg');
+      mask-image: url('https://raw.githubusercontent.com/eamxat/Images/cbdc25a3781998d3c1a442304a77968cc264ad4f/Newicon.svg');
+      -webkit-mask-size: contain;
+      mask-size: contain;
+      -webkit-mask-repeat: no-repeat;
+      mask-repeat: no-repeat;
+      -webkit-mask-position: center;
+      mask-position: center;
+      mix-blend-mode: overlay;
+      animation: new-glass-sheen 5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    }
+
+    /* Contenedor estricto para el sprite */
+    .sprite-container {
+        width: 80px;
+        height: 80px;
+        overflow: hidden;
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    /* Imagen (sin animación para evitar parpadeo) */
+    .sprite-image {
+        height: 100%;
+        width: auto;
+        position: absolute;
+        left: 0;
+        top: 0;
+        object-fit: contain;
+    }
+
+    /* --- AJUSTES VISUALES EXCLUSIVOS PARA PAWNS (Galería libre) --- */
+    #pawns-grid > div {
+        background: transparent !important;
+        border: none !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+    }
+    
+    #pawns-grid > div:hover {
+        background: transparent !important;
+        border: none !important;
+        box-shadow: none !important;
+    }
+
+    #pawns-grid > div > span:first-of-type {
+        display: none !important;
+    }
+
+    #pawns-grid .sprite-container {
+        background: transparent !important;
+        box-shadow: none !important;
+        width: auto !important;
+        height: auto !important;
+        overflow: visible !important;
+    }
+
+    #pawns-grid .sprite-image {
+        position: static !important;
+        width: auto !important;
+        height: auto !important;
+        max-width: none !important;
+        object-fit: none !important;
+        image-rendering: auto; 
+    }
+
+    /* Ocultar barra de desplazamiento para overflow seguro del buscador horizontal */
+    .search-scroll::-webkit-scrollbar {
+        height: 4px;
+    }
+    .search-scroll::-webkit-scrollbar-track {
+        background: transparent; 
+    }
+    .search-scroll::-webkit-scrollbar-thumb {
+        background: rgba(59, 130, 246, 0.5); 
+        border-radius: 10px;
+    }
+
+    /* Evitar la selección de texto en todo el documento */
+    * {
+        -webkit-user-select: none; /* Safari */
+        -ms-user-select: none; /* IE 10 and IE 11 */
+        user-select: none; /* Standard syntax */
+    }
+
+    /* =====================================================================
+       SISTEMA DE ESTILO (navy / azul activo / dorado)
+       Solo CSS: los selectores se apoyan en ids y en las clases que el JS
+       ya intercambia (bg-blue-600, bg-slate-700, bg-emerald-900/40).
+       --g  = intensidad del efecto Glass (1 = apariencia original).
+       ===================================================================== */
+    :root {
+        --g: 1;
+
+        /* Botones */
+        --btn-navy-top: #23218a;
+        --btn-navy-bot: #17165f;
+        --btn-navy-line: rgba(124, 134, 255, 0.20);
+        --btn-blue-top: #2d52c4;
+        --btn-blue-bot: #1b3484;
+        --btn-blue-line: rgba(140, 175, 255, 0.50);
+        --btn-gold-top: #ffdc62;
+        --btn-gold-bot: #e0a41e;
+        --btn-gold-ink: #3b2a00;
+        --btn-slate-bg: #26265a;
+        --btn-slate-ink: #a3a3cc;
+        --btn-ink: #ffffff;
+
+        /* Superficies glass (r, g, b) */
+        --pnl-top: 23, 22, 106;
+        --pnl-bot: 12, 11, 61;
+        --hd-top: 28, 27, 110;
+        --hd-bot: 14, 13, 66;
+        --card-top: 34, 33, 130;
+        --card-bot: 15, 14, 70;
+        --strip: 40, 40, 140;
+        --th-bg: 8, 8, 46;
+        --pnl-line: rgba(124, 134, 255, 0.18);
+        --deep: #08082e;
+        --row-hover: rgba(70, 80, 220, 0.12);
+
+        /* Texto */
+        --txt-main: #ffffff;
+        --txt-soft: #c9caff;
+        --txt-muted: #9a9bd6;
+        --txt-input: #dcdcff;
+        --txt-ph: #7f80b8;
+
+        /* Pestañas Smilies (amarillo) / Pawns (verde) inactivas */
+        --tab-y-ink: #ecd27a;
+        --tab-y-hover: #ffe48a;
+        --tab-g-ink: #6fdcae;
+        --tab-g-hover: #8ff0c6;
+
+        /* Sombras y brillos */
+        --shadow-pnl: 0 22px 30px -22px rgba(2, 2, 28, 0.85), 0 6px 14px -8px rgba(2, 2, 28, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+        --shadow-bar: 0 10px 16px -10px rgba(5, 5, 40, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+        --shadow-card: 0 8px 14px -8px rgba(3, 3, 30, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+        --icon-glow: drop-shadow(0 0 6px rgba(140, 150, 255, 0.35));
+    }
+
+    /* ----- TEMA CLARO ----- */
+    html[data-theme="light"] {
+        --btn-navy-top: #eef0ff;
+        --btn-navy-bot: #d6dbfb;
+        --btn-navy-line: rgba(60, 72, 170, 0.30);
+        --btn-slate-bg: #dde1f7;
+        --btn-slate-ink: #4a4d92;
+        --btn-ink: #1e2268;
+
+        --pnl-top: 246, 247, 255;
+        --pnl-bot: 228, 232, 251;
+        --hd-top: 244, 246, 255;
+        --hd-bot: 226, 230, 250;
+        --card-top: 252, 252, 255;
+        --card-bot: 232, 236, 252;
+        --strip: 200, 208, 245;
+        --th-bg: 214, 220, 248;
+        --pnl-line: rgba(60, 72, 170, 0.22);
+        --deep: #dfe4fa;
+        --row-hover: rgba(70, 80, 220, 0.08);
+
+        --txt-main: #161a52;
+        --txt-soft: #3a3d88;
+        --txt-muted: #5a5da6;
+        --txt-input: #1b1f5c;
+        --txt-ph: #7a7db8;
+
+        --tab-y-ink: #8a6500;
+        --tab-y-hover: #6b4d00;
+        --tab-g-ink: #0d7a4d;
+        --tab-g-hover: #085c39;
+
+        --shadow-pnl: 0 22px 30px -22px rgba(40, 50, 140, 0.55), 0 6px 14px -8px rgba(40, 50, 140, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+        --shadow-bar: 0 10px 16px -10px rgba(40, 50, 140, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+        --shadow-card: 0 8px 14px -8px rgba(40, 50, 140, 0.40), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+        --icon-glow: drop-shadow(0 1px 3px rgba(30, 40, 120, 0.35));
+    }
+    html[data-theme="light"] body { color: var(--txt-main); }
+
+    /* =====================================================================
+       BOTONES
+       ===================================================================== */
+    #top-btn-smilies, #top-btn-pawns, #top-btn-toggle, #top-btn-lang, #top-btn-appearance, #top-btn-video,
+    header button[onclick^="window.prevPage"],
+    header button[onclick^="window.nextPage"],
+    #search-results-container > button {
+        font-family: 'Poppins', ui-sans-serif, system-ui, sans-serif;
+        letter-spacing: 0.01em;
+        cursor: pointer;
+        transition: transform .15s ease, filter .15s ease, box-shadow .2s ease, background .2s ease, color .2s ease, border-color .2s ease;
+    }
+    #top-btn-smilies:active, #top-btn-pawns:active, #top-btn-toggle:active, #top-btn-lang:active, #top-btn-appearance:active, #top-btn-video:active,
+    header button[onclick^="window.prevPage"]:active,
+    header button[onclick^="window.nextPage"]:active,
+    #search-results-container > button:active {
+        transform: translateY(1px) scale(0.98);
+    }
+
+    /* --- Pestañas: SMILIES amarillo / PAWNS verde --- */
+    #top-btn-smilies, #top-btn-pawns {
+        border-radius: 9px;
+        font-weight: 600;
+        height: 22px;
+        line-height: 1;
+        padding-top: 0;
+        padding-bottom: 0;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        box-sizing: border-box;
+    }
+    #top-normal-content > div:first-child {
+        background: transparent !important;
+        border: none !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+        -webkit-backdrop-filter: none !important;
+        backdrop-filter: none !important;
+    }
+    #top-btn-smilies.bg-blue-600 {
+        background: linear-gradient(180deg, #f6d65a, #d8a81f);
+        border: 1px solid rgba(255, 226, 120, 0.65);
+        color: #3b2a00;
+        box-shadow: 0 0 14px rgba(255, 200, 60, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+    }
+    #top-btn-pawns.bg-blue-600 {
+        background: linear-gradient(180deg, #46d493, #1f9a66);
+        border: 1px solid rgba(130, 240, 190, 0.55);
+        color: #04281a;
+        box-shadow: 0 0 14px rgba(52, 211, 153, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    }
+    #top-btn-smilies.bg-transparent {
+        background: rgba(255, 214, 90, 0.07);
+        border: 1px solid rgba(255, 214, 90, 0.22);
+        color: var(--tab-y-ink);
+        box-shadow: none;
+    }
+    #top-btn-smilies.bg-transparent:hover {
+        background: rgba(255, 214, 90, 0.16);
+        color: var(--tab-y-hover);
+    }
+    #top-btn-pawns.bg-transparent {
+        background: rgba(52, 211, 153, 0.07);
+        border: 1px solid rgba(52, 211, 153, 0.22);
+        color: var(--tab-g-ink);
+        box-shadow: none;
+    }
+    #top-btn-pawns.bg-transparent:hover {
+        background: rgba(52, 211, 153, 0.16);
+        color: var(--tab-g-hover);
+    }
+
+    /* --- Paginación (flechas) --- */
+    header button[onclick^="window.prevPage"],
+    header button[onclick^="window.nextPage"] {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 18px;
+        height: 18px;
+        border-radius: 7px;
+        background: linear-gradient(180deg, var(--btn-navy-top), var(--btn-navy-bot));
+        border: 1px solid var(--btn-navy-line);
+        color: var(--txt-soft);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+    }
+    header button[onclick^="window.prevPage"]:hover,
+    header button[onclick^="window.nextPage"]:hover {
+        filter: brightness(1.25);
+        color: var(--btn-ink);
+    }
+
+    /* --- Ocultar/Mostrar (secundario -> dorado al activarse) --- */
+    #top-btn-toggle {
+        height: 22px;
+        line-height: 1;
+        padding-top: 0;
+        padding-bottom: 0;
+        box-sizing: border-box;
+        border-radius: 8px;
+        font-weight: 600;
+        background: var(--btn-slate-bg);
+        border: 1px solid rgba(255, 255, 255, 0.07);
+        color: var(--btn-slate-ink);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    }
+    html[data-theme="light"] #top-btn-toggle { border-color: var(--btn-navy-line); }
+    #top-btn-toggle:hover {
+        filter: brightness(1.25);
+        color: var(--btn-ink);
+    }
+    #top-btn-toggle.bg-slate-700 {
+        background: linear-gradient(180deg, var(--btn-gold-top), var(--btn-gold-bot));
+        border: 1px solid #f3c63a;
+        color: var(--btn-gold-ink);
+        box-shadow: 0 2px 0 rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+    }
+
+    /* --- Idioma y Apariencia (chips navy) --- */
+    #top-btn-lang, #top-btn-appearance {
+        height: 22px;
+        line-height: 1;
+        padding-top: 0;
+        padding-bottom: 0;
+        box-sizing: border-box;
+        border-radius: 8px;
+        font-weight: 600;
+        background: linear-gradient(180deg, var(--btn-navy-top), var(--btn-navy-bot));
+        border: 1px solid var(--btn-navy-line);
+        color: var(--btn-ink);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+    #top-btn-lang:hover, #top-btn-appearance:hover {
+        filter: brightness(1.25);
+        box-shadow: 0 0 12px rgba(90, 100, 255, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    }
+    #top-btn-appearance[aria-expanded="true"] {
+        background: linear-gradient(180deg, var(--btn-blue-top), var(--btn-blue-bot));
+        border-color: var(--btn-blue-line);
+        color: #fff;
+        box-shadow: 0 0 14px rgba(70, 110, 255, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    }
+
+    /* --- Icono Planeta (Toggle Nieve) --- */
+    #top-btn-video {
+        height: 22px;
+        width: 24px;
+        padding: 0;
+        background: transparent;
+        border: none;
+        box-shadow: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        overflow: visible;
+    }
+    #top-btn-video img {
+        width: 22px;
+        height: 22px;
+        max-width: none;
+        object-fit: contain;
+        transition: filter .2s ease, transform .15s ease;
+    }
+    #top-btn-video:hover img {
+        filter: drop-shadow(0 0 6px rgba(45, 82, 196, 0.8));
+    }
+    #top-btn-video[aria-pressed="true"] img {
+        filter: drop-shadow(0 0 8px rgba(65, 110, 235, 0.95));
+    }
+
+    /* --- Chips de resultados del buscador --- */
+    #search-results-container > button {
+        height: 22px;
+        line-height: 1;
+        padding-top: 0;
+        padding-bottom: 0;
+        box-sizing: border-box;
+        border-radius: 8px;
+        background: linear-gradient(180deg, var(--btn-navy-top), var(--btn-navy-bot));
+        border: 1px solid var(--btn-navy-line);
+        color: var(--btn-ink);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+        font-weight: 600;
+    }
+    /* El contenedor tiene overflow-x:auto, así que el hover no usa un halo exterior (se cortaba) */
+    #search-results-container > button:hover {
+        filter: brightness(1.15);
+        border-color: rgba(160, 170, 255, 0.55);
+        box-shadow: 0 0 0 1px rgba(160, 170, 255, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    }
+    #search-results-container > button .text-emerald-400.font-mono {
+        background: linear-gradient(180deg, var(--btn-gold-top), var(--btn-gold-bot));
+        color: var(--btn-gold-ink);
+        font-weight: 700;
+        border-radius: 5px;
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5);
+    }
+    #search-results-container > button.bg-emerald-900\/40 {
+        background: linear-gradient(180deg, #1f7a52, #145238);
+        border-color: rgba(52, 211, 153, 0.6);
+        box-shadow: 0 0 0 1px rgba(52, 211, 153, 0.30);
+    }
+
+    /* =====================================================================
+       SUPERFICIES GLASS (la opacidad se controla con --g)
+       ===================================================================== */
+    header .bg-slate-900\/80 {
+        height: 22px;
+        padding-top: 0;
+        padding-bottom: 0;
+        box-sizing: border-box;
+        background: linear-gradient(180deg, rgba(var(--hd-top), calc(0.92 * var(--g))), rgba(var(--hd-bot), calc(0.92 * var(--g))));
+        border-color: var(--pnl-line);
+        box-shadow: var(--shadow-bar);
+        -webkit-backdrop-filter: blur(calc(4px + (1 - var(--g)) * 12px));
+        backdrop-filter: blur(calc(4px + (1 - var(--g)) * 12px));
+    }
+    #page-indicator {
+        font-family: 'Poppins', ui-sans-serif, system-ui, sans-serif;
+        color: var(--txt-soft);
+        line-height: 1;
+    }
+
+    header > div.ml-auto {
+        height: 22px;
+    }
+    #top-search {
+        height: 22px;
+        padding-top: 0;
+        padding-bottom: 0;
+        line-height: 1;
+        box-sizing: border-box;
+        font-family: 'Poppins', ui-sans-serif, system-ui, sans-serif;
+        background: linear-gradient(180deg, rgba(var(--hd-top), calc(0.95 * var(--g))), rgba(var(--hd-bot), calc(0.95 * var(--g))));
+        border-color: var(--pnl-line);
+        color: var(--txt-input);
+        box-shadow: var(--shadow-bar);
+    }
+    #top-search::placeholder { color: var(--txt-ph); }
+    #top-search:focus {
+        background: rgb(var(--hd-top));
+        border-color: rgba(140, 175, 255, 0.55);
+        box-shadow: 0 0 14px rgba(70, 110, 255, 0.35);
+    }
+    #search-horizontal-results > span { color: var(--txt-muted); }
+
+    #section-details, #section-smilies, #section-pawns {
+        background: linear-gradient(180deg, rgba(var(--pnl-top), var(--g)), rgba(var(--pnl-bot), var(--g)));
+        border-color: var(--pnl-line);
+        box-shadow: var(--shadow-pnl);
+        -webkit-backdrop-filter: blur(calc((1 - var(--g)) * 14px));
+        backdrop-filter: blur(calc((1 - var(--g)) * 14px));
+    }
+    #section-details h2, #section-smilies h2, #section-pawns h2 {
+        font-family: 'Poppins', ui-sans-serif, system-ui, sans-serif;
+        color: var(--txt-main);
+    }
+    #section-details > div:first-child {
+        background: rgba(var(--strip), calc(0.30 * var(--g)));
+        border-color: var(--pnl-line);
+    }
+    #section-smilies > h2, #section-pawns > h2 { border-color: var(--pnl-line); }
+
+    /* Tabla de detalles */
+    #section-details tbody.divide-y > :not([hidden]) ~ :not([hidden]) { border-color: var(--pnl-line); }
+    #section-details th {
+        background: rgba(var(--th-bg), calc(0.55 * var(--g)));
+        color: var(--txt-muted);
+        font-family: 'Poppins', ui-sans-serif, system-ui, sans-serif;
+    }
+    #section-details tr:hover { background: var(--row-hover); }
+    #section-details .inline-block.p-1 {
+        background: linear-gradient(180deg, #1c1b80, #121156);
+        border-color: var(--pnl-line);
+    }
+    html[data-theme="light"] #section-details .inline-block.p-1 {
+        background: linear-gradient(180deg, #eef0ff, #d6dbfb);
+    }
+    #section-details .sprite-container { background: var(--deep); }
+    #t-name { font-family: 'Poppins', ui-sans-serif, system-ui, sans-serif; color: var(--txt-main); }
+    #t-price {
+        color: #ffd24d;
+        text-shadow: 0 0 12px rgba(255, 200, 60, 0.30);
+    }
+    html[data-theme="light"] #t-price { color: #a86f00; text-shadow: none; }
+    #t-status-badge > span {
+        background: linear-gradient(180deg, #2d52c4, #1b3484);
+        border-color: rgba(140, 175, 255, 0.50);
+        color: #fff;
+        box-shadow: 0 0 12px rgba(70, 110, 255, 0.30);
+    }
+
+    /* Iconos de los títulos */
+    #section-details h2 img { filter: var(--icon-glow); }
+    #section-smilies h2 img {
+        filter: brightness(0) invert(1);
+        opacity: 0.5;
+    }
+    /* En tema claro el icono de Smilies pasa a negro */
+    html[data-theme="light"] #section-smilies h2 img {
+        filter: brightness(0);
+        opacity: 0.5;
+    }
+    /* Pawns: conserva su color en tema oscuro (50% de opacidad) */
+    #section-pawns h2 img {
+        opacity: 0.5;
+    }
+    /* En tema claro el icono de Pawns también pasa a negro */
+    html[data-theme="light"] #section-pawns h2 img {
+        filter: brightness(0);
+        opacity: 0.5;
+    }
+
+    /* Tarjetas de smilies */
+    #smileys-grid > div {
+        background: linear-gradient(180deg, rgba(var(--card-top), calc(0.65 * var(--g))), rgba(var(--card-bot), calc(0.85 * var(--g))));
+        border-color: var(--pnl-line);
+        box-shadow: var(--shadow-card);
+        transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease;
+    }
+    #smileys-grid > div:hover {
+        border-color: rgba(255, 214, 80, 0.55);
+        box-shadow: 0 0 14px rgba(255, 200, 60, 0.22), var(--shadow-card);
+    }
+    #smileys-grid > div > span:first-of-type {
+        font-family: 'Poppins', ui-sans-serif, system-ui, sans-serif;
+        font-weight: 600;
+        color: var(--txt-main);
+    }
+    #smileys-grid .sprite-container {
+        background: var(--deep);
+        box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.35);
+    }
+    #smileys-grid .copyable-code,
+    #pawns-grid .copyable-code {
+        background: linear-gradient(180deg, var(--btn-navy-top), var(--btn-navy-bot));
+        border-color: var(--btn-navy-line);
+        color: var(--txt-input);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+        pointer-events: auto;
+        cursor: pointer;
+    }
+    #smileys-grid > div,
+    #pawns-grid > div {
+        pointer-events: auto;
+        cursor: pointer;
+    }
+    #smileys-grid > div:hover .copyable-code,
+    #pawns-grid > div:hover .copyable-code {
+        background: linear-gradient(180deg, var(--btn-gold-top), var(--btn-gold-bot));
+        border-color: #f3c63a;
+        color: var(--btn-gold-ink);
+        font-weight: 700;
+        box-shadow: 0 2px 0 rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+    }
+
+    /* Carga y error */
+    #loading p {
+        font-family: 'Poppins', ui-sans-serif, system-ui, sans-serif;
+        background: linear-gradient(180deg, rgba(var(--hd-top), calc(0.9 * var(--g))), rgba(var(--hd-bot), calc(0.9 * var(--g))));
+        border: 1px solid var(--pnl-line);
+        color: #9fb4ff;
+    }
+    html[data-theme="light"] #loading p { color: #2b3fb4; }
+    #error > div {
+        background: linear-gradient(180deg, rgba(70, 20, 60, 0.55), rgba(30, 10, 45, 0.65));
+        border-color: rgba(255, 110, 130, 0.35);
+    }
+    html[data-theme="light"] #error > div { background: linear-gradient(180deg, rgba(255, 225, 232, 0.9), rgba(255, 238, 242, 0.9)); }
+
+    /* =====================================================================
+       TEMA CLARO: colores de texto que Tailwind fija por clase
+       ===================================================================== */
+    html[data-theme="light"] #section-details .text-slate-300,
+    html[data-theme="light"] #section-details .text-slate-400,
+    html[data-theme="light"] #smileys-grid .text-slate-300,
+    html[data-theme="light"] #section-smilies .text-slate-300 { color: var(--txt-soft); }
+    html[data-theme="light"] #section-details .text-slate-500,
+    html[data-theme="light"] #section-details .text-slate-500\/70,
+    html[data-theme="light"] #smileys-grid .text-slate-500 { color: var(--txt-muted); }
+    html[data-theme="light"] #section-details .text-white,
+    html[data-theme="light"] #error .text-white { color: var(--txt-main); }
+    html[data-theme="light"] #t-id { color: #2b3fb4; }
+    html[data-theme="light"] #t-countdown-timer.text-amber-400 { color: #b45309; }
+    html[data-theme="light"] #t-countdown-timer.text-emerald-400 { color: #047857; }
+    html[data-theme="light"] #t-countdown-status { color: var(--txt-soft); }
+    html[data-theme="light"] #t-store { color: var(--txt-main); }
+    html[data-theme="light"] #error .text-red-300\/80 { color: #b4233f; }
+    html[data-theme="light"] #search-results-container > .text-slate-500 { color: var(--txt-muted); }
+
+    /* =====================================================================
+       CORRECCIÓN DE SOMBRAS CORTADAS
+       Los <aside> tenían overflow:hidden y recortaban el box-shadow de los
+       paneles; la rejilla de smilies también recortaba la sombra de sus
+       tarjetas. Se libera el recorte y se conserva el límite original de
+       altura del panel izquierdo (408px / 0.602 de escala).
+       ===================================================================== */
+    #left-panel, #right-panel { overflow: visible; }
+    #section-details { max-height: 677px; }
+    #section-smilies > .flex-1 { overflow: visible; }
+
+    /* =====================================================================
+       PANEL DE APARIENCIA (horizontal, dentro de la franja del header)
+       Se abre a la derecha del botón, a su misma altura y tamaño, para
+       quedar dentro de la zona interactiva. El buscador se oculta mientras
+       está abierto (clase .ap-hide, la gestiona el JS del panel).
+       ===================================================================== */
+    #appearance-panel {
+        height: 22px;
+        box-sizing: border-box;
+        align-items: center;
+        gap: 10px;
+        padding: 0 10px 0 2px;
+        white-space: nowrap;
+        background: linear-gradient(180deg, rgb(var(--hd-top)), rgb(var(--hd-bot)));
+        border: 1px solid var(--pnl-line);
+        box-shadow: 0 10px 16px -10px rgba(2, 2, 28, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+        font-family: 'Poppins', ui-sans-serif, system-ui, sans-serif;
+        color: var(--txt-main);
+    }
+    #appearance-panel:not(.hidden) { display: flex; }
+    html[data-theme="light"] #appearance-panel { box-shadow: 0 10px 16px -10px rgba(40, 50, 140, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.8); }
+    #appearance-panel .ap-seg {
+        display: flex; gap: 2px; padding: 1px; height: 18px; box-sizing: border-box;
+        border-radius: 9px; border: 1px solid var(--pnl-line); background: rgba(0, 0, 0, 0.18);
+    }
+    html[data-theme="light"] #appearance-panel .ap-seg { background: rgba(60, 72, 170, 0.08); }
+    #appearance-panel .ap-opt {
+        display: flex; align-items: center; justify-content: center; gap: 5px;
+        height: 14px; padding: 0 9px; border-radius: 7px; border: 1px solid transparent;
+        font-family: inherit; font-size: 11px; line-height: 1; font-weight: 600; color: var(--txt-muted); cursor: pointer;
+        background: transparent; transition: all .2s ease;
+    }
+    #appearance-panel .ap-opt:hover { color: var(--txt-main); background: var(--row-hover); }
+    #appearance-panel .ap-opt.is-active {
+        background: linear-gradient(180deg, var(--btn-blue-top), var(--btn-blue-bot));
+        border-color: var(--btn-blue-line); color: #fff;
+        box-shadow: 0 0 10px rgba(70, 110, 255, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    }
+    #appearance-panel .ap-row {
+        display: flex; align-items: center; gap: 8px;
+        font-size: 11px; font-weight: 600; line-height: 1; color: var(--txt-soft);
+    }
+    #appearance-panel #glass-value { min-width: 32px; text-align: right; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: #ffd24d; font-size: 11px; }
+    html[data-theme="light"] #appearance-panel #glass-value { color: #a86f00; }
+
+    /* Slider idéntico en Chrome / Brave / Edge / Safari (webkit) y Firefox (moz) */
+    #glass-range {
+        -webkit-appearance: none; appearance: none;
+        width: 110px; height: 16px; margin: 0; padding: 0;
+        background: transparent; outline: none; cursor: pointer;
+    }
+    #glass-range::-webkit-slider-runnable-track {
+        height: 6px; border-radius: 999px; border: 0;
+        background: linear-gradient(90deg, rgba(124, 134, 255, 0.20), rgba(124, 134, 255, 0.85));
+    }
+    #glass-range::-moz-range-track {
+        height: 6px; border-radius: 999px; border: 0;
+        background: linear-gradient(90deg, rgba(124, 134, 255, 0.20), rgba(124, 134, 255, 0.85));
+    }
+    #glass-range::-moz-range-progress { background: transparent; }
+    #glass-range::-webkit-slider-thumb {
+        -webkit-appearance: none; appearance: none;
+        box-sizing: border-box; width: 16px; height: 16px; margin-top: -5px; border-radius: 50%;
+        background: linear-gradient(180deg, var(--btn-gold-top), var(--btn-gold-bot));
+        border: 1px solid #f3c63a; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+    }
+    #glass-range::-moz-range-thumb {
+        box-sizing: border-box; width: 16px; height: 16px; border-radius: 50%;
+        background: linear-gradient(180deg, var(--btn-gold-top), var(--btn-gold-bot));
+        border: 1px solid #f3c63a; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+    }
+    #glass-range::-moz-focus-outer { border: 0; }
+
+    /* El buscador se oculta (sin mover nada) mientras el panel está abierto */
+    .ap-hide {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transition: opacity .15s ease, visibility 0s linear .15s;
+    }
+
+    /* =====================================================================
+       PANTALLA "CARGANDO CATÁLOGO": eliminada visualmente.
+       El elemento se conserva en el DOM porque el JS lo referencia; los datos
+       se siguen cargando automáticamente al abrir.
+       ===================================================================== */
+    #loading { display: none !important; }
+
+    /* =====================================================================
+       CONSISTENCIA ENTRE NAVEGADORES (Chrome, Brave, Edge, Firefox, Safari)
+       ===================================================================== */
+    html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+    body { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+    #top-search { -webkit-appearance: none; appearance: none; }
+    #top-search::placeholder { opacity: 1; }                 /* Firefox atenúa el placeholder por defecto */
+    #top-search::-webkit-search-cancel-button { display: none; }
+    button::-moz-focus-inner { border: 0; padding: 0; }
+    button { -webkit-tap-highlight-color: transparent; }
+    /* Scrollbar del buscador: Firefox no soporta ::-webkit-scrollbar */
+    @supports not selector(::-webkit-scrollbar) {
+        .search-scroll { scrollbar-width: thin; scrollbar-color: rgba(59, 130, 246, 0.5) transparent; }
+    }
+
+    /* =====================================================================
+       LIENZO DE NIEVE: cubre toda la ventana, por encima de la interfaz,
+       transparente y sin capturar clics.
+       ===================================================================== */
+    #snow-canvas {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        display: block;
+        background: transparent !important;
+        pointer-events: none;
+        z-index: 20;
+    }
+
+    /* =====================================================================
+       ESCALA RESPONSIVA DE LOS PANELES LATERALES (izquierdo y derecho)
+       El chat de xat tiene tamaño fijo, así que NO se escala toda la página:
+       solo los dos paneles, anclados por el lado que mira al chat y creciendo
+       hacia afuera. En el tamaño base (1303x608 o menor) la escala es 1 y todo
+       queda exactamente como el original.
+         --panel-k    = escala resultante (1 hasta --panel-max)
+         --panel-gain = cuánto crece el panel por cada punto que la ventana
+                        supera el tamaño base (1303x608)
+         --panel-max  = escala máxima (el panel izquierdo iguala la altura del chat)
+       ===================================================================== */
+    :root { --panel-k: 1; --panel-gain: 0.75; --panel-max: 1.21; }
+    @supports (scale: calc(1px / 1px)) {
+        :root {
+            --panel-k: clamp(1, calc(1 + var(--panel-gain) * (min(calc(100vw / 1303px), calc(100vh / 608px)) - 1)), var(--panel-max));
+        }
+    }
+    #left-panel  { transform: scale(var(--panel-k, 1)); transform-origin: 100% 18%; }
+    #right-panel { transform: scale(var(--panel-k, 1)); transform-origin: 13% 10%; }
+  </style>
+  <script>
+    /* Respaldo para navegadores sin división de unidades en calc(): misma escala calculada con JS */
+    (function () {
+      if (window.CSS && CSS.supports && CSS.supports('scale', 'calc(1px / 1px)')) return;
+      var root = document.documentElement;
+      function fit() {
+        var cs = getComputedStyle(root);
+        var gain = parseFloat(cs.getPropertyValue('--panel-gain')) || 0.75;
+        var max = parseFloat(cs.getPropertyValue('--panel-max')) || 1.21;
+        var s = Math.min(window.innerWidth / 1303, window.innerHeight / 608);
+        root.style.setProperty('--panel-k', Math.max(1, Math.min(max, 1 + gain * (s - 1))));
+      }
+      fit();
+      window.addEventListener('resize', fit);
+    })();
+  </script>
+
+  <style id="xf-extensions-style">
+    /* =====================================================================
+       EXTENSIÓN: ACES + FRAMES
+       ===================================================================== */
+    #top-btn-aces, #top-btn-frames, #top-btn-aces-back {
+        font-family: 'Poppins', ui-sans-serif, system-ui, sans-serif;
+        letter-spacing: 0.01em;
+        cursor: pointer;
+        transition: transform .15s ease, filter .15s ease, box-shadow .2s ease, background .2s ease, color .2s ease, border-color .2s ease;
+        border-radius: 9px;
+        font-weight: 600;
+        height: 22px;
+        line-height: 1;
+        padding-top: 0;
+        padding-bottom: 0;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        box-sizing: border-box;
+    }
+    #top-btn-aces:active, #top-btn-frames:active, #top-btn-aces-back:active { transform: translateY(1px) scale(0.98); }
+    .xf-hidden { display: none !important; }
+
+    /* Botón discreto de regreso (Back) a Nuevo Power */
+    #top-btn-aces-back {
+        background: linear-gradient(180deg, var(--btn-navy-top), var(--btn-navy-bot));
+        border: 1px solid var(--btn-navy-line);
+        color: var(--btn-ink);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+    #top-btn-aces-back:hover {
+        filter: brightness(1.22);
+        box-shadow: 0 0 12px rgba(90, 100, 255, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    }
+
+    /* ACES: monocromático blanco / negro (selector de modo NewPower <-> ACES) */
+    #top-btn-aces {
+        background: #000;
+        border: 1px solid rgba(255, 255, 255, 0.55);
+        color: #fff;
+        box-shadow: none;
+    }
+    #top-btn-aces:hover { background: #1c1c1c; border-color: #fff; }
+    #top-btn-aces.xf-on {
+        background: #fff;
+        border-color: #fff;
+        color: #000;
+        box-shadow: 0 0 12px rgba(255, 255, 255, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+    }
+
+    /* FRAMES: azul (mismo patrón activo/inactivo que Smilies y Pawns) */
+    #top-btn-frames {
+        background: rgba(96, 165, 250, 0.07);
+        border: 1px solid rgba(96, 165, 250, 0.25);
+        color: #93c5fd;
+        box-shadow: none;
+    }
+    #top-btn-frames:hover { background: rgba(96, 165, 250, 0.16); color: #bfdbfe; }
+    #top-btn-frames.xf-on {
+        background: linear-gradient(180deg, #7ab8ff, #3b82f6);
+        border: 1px solid rgba(160, 205, 255, 0.65);
+        color: #04152e;
+        box-shadow: 0 0 14px rgba(96, 165, 250, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+    }
+    html[data-theme="light"] #top-btn-frames:not(.xf-on) { color: #1d4ed8; }
+    /* En modo ACES, ordenar visualmente las pestañas: Back | ACES | Frames | Smilies | Pawns */
+    html[data-mode="aces"] #top-btn-aces-back { order: -1; }
+    html[data-mode="aces"] #top-btn-aces      { order: 0; }
+    html[data-mode="aces"] #top-btn-frames    { order: 1; }
+    html[data-mode="aces"] #top-btn-smilies   { order: 2; }
+    html[data-mode="aces"] #top-btn-pawns     { order: 3; }
+
+    /* ---------------------------------------------------------------------
+       COLUMNA IZQUIERDA ACES (#section-aces-details) — IDÉNTICA A #section-details
+       --------------------------------------------------------------------- */
+    #section-aces-details {
+        max-height: 677px;
+        background: linear-gradient(180deg, rgba(var(--pnl-top), var(--g)), rgba(var(--pnl-bot), var(--g)));
+        border-color: var(--pnl-line);
+        box-shadow: var(--shadow-pnl);
+        -webkit-backdrop-filter: blur(calc((1 - var(--g)) * 14px));
+        backdrop-filter: blur(calc((1 - var(--g)) * 14px));
+    }
+    #section-aces-details h2 {
+        font-family: 'Poppins', ui-sans-serif, system-ui, sans-serif;
+        color: var(--txt-main);
+    }
+    #section-aces-details h2 img,
+    #section-aces-details h2 svg { filter: var(--icon-glow); }
+    #section-aces-details > div:first-child {
+        background: rgba(var(--strip), calc(0.30 * var(--g)));
+        border-color: var(--pnl-line);
+    }
+    #section-aces-details tbody.divide-y > :not([hidden]) ~ :not([hidden]) { border-color: var(--pnl-line); }
+    #section-aces-details th {
+        background: rgba(var(--th-bg), calc(0.55 * var(--g)));
+        color: var(--txt-muted);
+        font-family: 'Poppins', ui-sans-serif, system-ui, sans-serif;
+    }
+    #section-aces-details tr:hover { background: var(--row-hover); }
+    #section-aces-details .inline-block.p-1 {
+        background: linear-gradient(180deg, #1c1b80, #121156);
+        border-color: var(--pnl-line);
+    }
+    html[data-theme="light"] #section-aces-details .inline-block.p-1 {
+        background: linear-gradient(180deg, #eef0ff, #d6dbfb);
+    }
+    #section-aces-details .sprite-container { background: var(--deep); }
+    #aces-name { font-family: 'Poppins', ui-sans-serif, system-ui, sans-serif; color: var(--txt-main); }
+    #aces-price {
+        color: #ffd24d;
+        text-shadow: 0 0 12px rgba(255, 200, 60, 0.30);
+    }
+    html[data-theme="light"] #aces-price { color: #a86f00; text-shadow: none; }
+    #aces-status-badge > span {
+        background: linear-gradient(180deg, #2d52c4, #1b3484);
+        border-color: rgba(140, 175, 255, 0.50);
+        color: #fff;
+        box-shadow: 0 0 12px rgba(70, 110, 255, 0.30);
+    }
+    /* Tema claro en columna izquierda ACES (espejo de #section-details) */
+    html[data-theme="light"] #section-aces-details .text-slate-300,
+    html[data-theme="light"] #section-aces-details .text-slate-400 { color: var(--txt-soft); }
+    html[data-theme="light"] #section-aces-details .text-slate-500 { color: var(--txt-muted); }
+    html[data-theme="light"] #section-aces-details .text-white { color: var(--txt-main); }
+    html[data-theme="light"] #aces-id { color: #2b3fb4; }
+    html[data-theme="light"] #aces-store { color: var(--txt-main); }
+
+    /* Estados de carga / error dentro de la tabla ACES */
+    #aces-details-state .xf-retry {
+        font-family: 'Poppins', ui-sans-serif, system-ui, sans-serif;
+        font-weight: 600;
+        font-size: 12px;
+        padding: 6px 18px;
+        border-radius: 9px;
+        background: linear-gradient(180deg, var(--btn-navy-top), var(--btn-navy-bot));
+        color: var(--btn-ink);
+        border: 1px solid var(--btn-navy-line);
+        cursor: pointer;
+        pointer-events: auto;
+    }
+    #aces-details-state .xf-retry:hover { filter: brightness(1.2); }
+
+    /* ---------------------------------------------------------------------
+       COLUMNA DERECHA: FRAMES (NewPower) + FRAMES/SMILIES/PAWNS (ACES)
+       Espejo exacto de #section-smilies, #section-pawns, #smileys-grid y #pawns-grid
+       --------------------------------------------------------------------- */
+    #section-frames,
+    #section-aces-frames,
+    #section-aces-smilies,
+    #section-aces-pawns {
+        background: linear-gradient(180deg, rgba(var(--pnl-top), var(--g)), rgba(var(--pnl-bot), var(--g)));
+        border-color: var(--pnl-line);
+        box-shadow: var(--shadow-pnl);
+        -webkit-backdrop-filter: blur(calc((1 - var(--g)) * 14px));
+        backdrop-filter: blur(calc((1 - var(--g)) * 14px));
+    }
+    #section-frames h2,
+    #section-aces-frames h2,
+    #section-aces-smilies h2,
+    #section-aces-pawns h2 {
+        font-family: 'Poppins', ui-sans-serif, system-ui, sans-serif;
+        color: var(--txt-main);
+    }
+    #section-frames > h2,
+    #section-aces-frames > h2,
+    #section-aces-smilies > h2,
+    #section-aces-pawns > h2 { border-color: var(--pnl-line); }
+
+    #section-frames h2 svg,
+    #section-aces-frames h2 svg { opacity: 0.5; }
+    #section-aces-smilies h2 img { filter: brightness(0) invert(1); opacity: 0.5; }
+    html[data-theme="light"] #section-aces-smilies h2 img { filter: brightness(0); opacity: 0.5; }
+    #section-aces-pawns h2 img { opacity: 0.5; }
+    html[data-theme="light"] #section-aces-pawns h2 img { filter: brightness(0); opacity: 0.5; }
+
+    #section-frames > .flex-1,
+    #section-aces-frames > .flex-1,
+    #section-aces-smilies > .flex-1 { overflow: visible; }
+
+    /* Tarjetas de Frames y ACES Smilies = tarjetas de #smileys-grid */
+    #frames-grid > div,
+    #aces-frames-grid > div,
+    #aces-smileys-grid > div {
+        background: linear-gradient(180deg, rgba(var(--card-top), calc(0.65 * var(--g))), rgba(var(--card-bot), calc(0.85 * var(--g))));
+        border-color: var(--pnl-line);
+        box-shadow: var(--shadow-card);
+        transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease;
+        pointer-events: auto;
+        cursor: pointer;
+    }
+    #frames-grid > div:hover,
+    #aces-frames-grid > div:hover,
+    #aces-smileys-grid > div:hover {
+        border-color: rgba(255, 214, 80, 0.55);
+        box-shadow: 0 0 14px rgba(255, 200, 60, 0.22), var(--shadow-card);
+    }
+    #frames-grid > div > span:first-of-type,
+    #aces-frames-grid > div > span:first-of-type,
+    #aces-smileys-grid > div > span:first-of-type {
+        font-family: 'Poppins', ui-sans-serif, system-ui, sans-serif;
+        font-weight: 600;
+        color: var(--txt-main);
+    }
+    #frames-grid .sprite-container,
+    #aces-frames-grid .sprite-container,
+    #aces-smileys-grid .sprite-container {
+        background: var(--deep);
+        box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.35);
+    }
+    #frames-grid .copyable-code,
+    #aces-frames-grid .copyable-code,
+    #aces-smileys-grid .copyable-code,
+    #aces-pawns-grid .copyable-code {
+        background: linear-gradient(180deg, var(--btn-navy-top), var(--btn-navy-bot));
+        border-color: var(--btn-navy-line);
+        color: var(--txt-input);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+        pointer-events: auto;
+        cursor: pointer;
+    }
+    #aces-pawns-grid > div {
+        pointer-events: auto;
+        cursor: pointer;
+    }
+    #frames-grid > div:hover .copyable-code,
+    #aces-frames-grid > div:hover .copyable-code,
+    #aces-smileys-grid > div:hover .copyable-code,
+    #aces-pawns-grid > div:hover .copyable-code {
+        background: linear-gradient(180deg, var(--btn-gold-top), var(--btn-gold-bot));
+        border-color: #f3c63a;
+        color: var(--btn-gold-ink);
+        font-weight: 700;
+        box-shadow: 0 2px 0 rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+    }
+    html[data-theme="light"] #frames-grid .text-slate-300,
+    html[data-theme="light"] #aces-frames-grid .text-slate-300,
+    html[data-theme="light"] #aces-smileys-grid .text-slate-300 { color: var(--txt-soft); }
+    html[data-theme="light"] #frames-grid .text-slate-500,
+    html[data-theme="light"] #aces-frames-grid .text-slate-500,
+    html[data-theme="light"] #aces-smileys-grid .text-slate-500 { color: var(--txt-muted); }
+
+    /* Galería libre para ACES Pawns — idéntica a #pawns-grid */
+    #aces-pawns-grid > div {
+        background: transparent !important;
+        border: none !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+    }
+    #aces-pawns-grid > div:hover {
+        background: transparent !important;
+        border: none !important;
+        box-shadow: none !important;
+    }
+    #aces-pawns-grid > div > span:first-of-type {
+        display: none !important;
+    }
+    #aces-pawns-grid .sprite-container {
+        background: transparent !important;
+        box-shadow: none !important;
+        width: auto !important;
+        height: auto !important;
+        overflow: visible !important;
+    }
+    #aces-pawns-grid .sprite-image {
+        position: static !important;
+        width: auto !important;
+        height: auto !important;
+        max-width: none !important;
+        object-fit: none !important;
+        image-rendering: auto;
+    }
+
+    /* Badge opcional de rareza en Frames */
+    #frames-grid .xf-badge,
+    #aces-frames-grid .xf-badge {
+        position: absolute; right: 4px; bottom: 4px; max-width: calc(100% - 8px);
+        font-size: 9px; font-weight: 700; line-height: 1; padding: 3px 6px; border-radius: 999px;
+        letter-spacing: .04em; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+        background: rgba(0, 0, 0, 0.65); color: #fff; border: 1px solid rgba(255, 255, 255, 0.25);
+        pointer-events: none;
+    }
+  </style>
+</head>
+<body class="bg-[#08082e] text-slate-200 h-screen w-screen overflow-hidden font-sans antialiased selection:bg-blue-500/30 select-none flex justify-center m-0 p-0 relative">
+
+  <!-- LIENZO DE NIEVE (transparente, no bloquea clics) -->
+  <canvas id="snow-canvas"></canvas>
+
+  <!-- CONTENEDOR MAESTRO ABSOLUTO PIXEL-PERFECT (1303px de área total interactiva) -->
+  <div class="relative w-[1303px] h-[608px] z-10">
+
+    <!-- CONTROLADOR SUPERIOR (ÚNICA ZONA INTERACTIVA - pt-[62px] por banner xat; top-[14px] = barra bajada de 65px a 79px) -->
+    <header class="absolute top-[14px] left-0 w-[1303px] h-[91px] pt-[62px] flex items-center justify-between px-6 pointer-events-auto z-50">
+        
+        <!-- CONTENIDO NORMAL DE CABECERA -->
+        <div id="top-normal-content" class="flex items-center gap-6 w-full transition-opacity">
+            
+            <!-- Pestañas de Navegación -->
+            <div class="flex items-center gap-2 bg-slate-900/80 p-1 rounded-xl border border-slate-700 shadow-md backdrop-blur-sm">
+                <button onclick="window.exitAcesMode()" id="top-btn-aces-back" data-i18n-title="aces_back" title="Volver a Nuevo Power" class="xf-hidden px-3 py-1 rounded-lg text-xs font-bold shadow-sm transition-all gap-1">
+                    <svg class="w-3.5 h-3.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7" /></svg>
+                    <span data-i18n="aces_back_btn">Volver</span>
+                </button>
+                <button onclick="window.toggleAcesMode()" id="top-btn-aces" data-i18n="aces" aria-pressed="false" class="px-5 py-1 bg-black border border-white rounded-lg text-xs font-bold text-white shadow-sm transition-all">
+                    ACES
+                </button>
+                <button onclick="window.switchRightView('smilies')" id="top-btn-smilies" data-i18n="smilies" class="px-5 py-1 bg-blue-600 border border-blue-500 rounded-lg text-xs font-bold text-white shadow-sm transition-all">
+                    Smilies
+                </button>
+                <button onclick="window.switchRightView('pawns')" id="top-btn-pawns" data-i18n="pawns" class="px-5 py-1 bg-transparent hover:bg-slate-800 border border-transparent rounded-lg text-xs font-bold text-slate-400 hover:text-white transition-all opacity-80">
+                    Pawns
+                </button>
+                <button onclick="window.switchRightView('frames')" id="top-btn-frames" data-i18n="frames" class="xf-hidden px-5 py-1 border rounded-lg text-xs font-bold shadow-sm transition-all">
+                    Frames
+                </button>
+            </div>
+
+            <!-- Paginación Panel Derecho -->
+            <div class="flex items-center gap-3 bg-slate-900/80 px-3 py-1.5 rounded-xl border border-slate-700 shadow-md backdrop-blur-sm">
+                <button onclick="window.prevPage()" class="text-slate-400 hover:text-white transition-colors cursor-pointer">
+                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M15 19l-7-7 7-7" /></svg>
+                </button>
+                <span id="page-indicator" class="text-xs font-bold text-slate-300 font-mono w-10 text-center">1/1</span>
+                <button onclick="window.nextPage()" class="text-slate-400 hover:text-white transition-colors cursor-pointer">
+                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M9 5l7 7-7 7" /></svg>
+                </button>
+            </div>
+
+            <!-- Botón Ocultar/Mostrar UI -->
+            <button onclick="window.toggleUI()" id="top-btn-toggle" class="px-3 py-1.5 ml-2 bg-slate-800 border border-slate-700 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition-all shadow-sm flex items-center gap-1.5 cursor-pointer">
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" /></svg>
+                <span data-i18n="hide_ui">Ocultar</span>
+            </button>
+
+            <!-- Botón Cambio Idioma -->
+            <button onclick="window.toggleLanguage()" id="top-btn-lang" class="px-3 py-1.5 ml-2 bg-slate-800 border border-slate-700 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition-all shadow-sm flex items-center gap-1.5 cursor-pointer w-[60px] justify-center">
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129" />
+                </svg>
+                <span id="lang-indicator">EN</span>
+            </button>
+
+            <!-- Botón de Apariencia (Light / Dark / Glass Opacity) -->
+            <div class="relative -ml-4 shrink-0">
+                <button onclick="window.toggleAppearance(event)" id="top-btn-appearance" aria-haspopup="true" aria-expanded="false" data-i18n-title="appearance" title="Apariencia" class="px-2 py-1.5 bg-slate-800 border border-slate-700 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition-all shadow-sm flex items-center justify-center cursor-pointer w-[34px]">
+                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3a9 9 0 100 18 2.25 2.25 0 002.25-2.25c0-.62-.25-1.19-.66-1.6a2.25 2.25 0 011.6-3.84H17a4 4 0 004-4C21 5.6 17 3 12 3z" /><circle cx="7.5" cy="11" r="1" fill="currentColor" stroke="none" /><circle cx="10" cy="7.5" r="1" fill="currentColor" stroke="none" /><circle cx="14.5" cy="7.5" r="1" fill="currentColor" stroke="none" /></svg>
+                </button>
+                <div id="appearance-panel" class="hidden absolute left-full top-0 ml-2 z-50 rounded-xl" onclick="event.stopPropagation()">
+                    <div class="ap-seg">
+                        <button type="button" class="ap-opt" data-theme-opt="light" onclick="window.setTheme('light')">
+                            <svg class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor"><circle cx="12" cy="12" r="4" stroke-width="2" /><path stroke-linecap="round" stroke-width="2" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41" /></svg>
+                            <span data-i18n="theme_light">Claro</span>
+                        </button>
+                        <button type="button" class="ap-opt is-active" data-theme-opt="dark" onclick="window.setTheme('dark')">
+                            <svg class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z" /></svg>
+                            <span data-i18n="theme_dark">Oscuro</span>
+                        </button>
+                    </div>
+                    <div class="ap-row">
+                        <label for="glass-range" data-i18n="glass_opacity">Opacidad Glass</label>
+                        <input type="range" id="glass-range" min="25" max="100" step="1" value="100" oninput="window.setGlass(this.value)">
+                        <span id="glass-value">100%</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Icono Planeta (Activar/Desactivar Video de Fondo) -->
+            <button onclick="window.toggleSnow()" id="top-btn-video" aria-pressed="false" title="Activar/Desactivar nieve" class="-ml-4 shrink-0">
+                <img src="https://raw.githubusercontent.com/eamxat/Images/58b02c3c849b18523cb211bbb267f21ed42475f1/Planeta.svg" alt="Planeta Video">
+            </button>
+        </div>
+
+        <!-- CONTENIDO BUSCADOR HORIZONTAL (Oculto por defecto, visible al tipear) -->
+        <div id="search-horizontal-results" class="hidden flex-1 items-center gap-3 overflow-hidden h-full px-4 w-full">
+           <span data-i18n="results" class="text-xs text-slate-400 whitespace-nowrap font-semibold shrink-0">Resultados:</span>
+           <div id="search-results-container" class="flex items-center gap-2 flex-1 overflow-x-auto search-scroll h-full pb-1 pt-1">
+               <!-- CHIPS DE RESULTADOS DINÁMICOS -->
+           </div>
+        </div>
+
+        <!-- BUSCADOR INPUT -->
+        <div class="relative w-72 shrink-0 h-[30px] ml-auto">
+            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                <svg class="h-4 w-4 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                </svg>
+            </div>
+            <input type="text" id="top-search" oninput="window.doTopSearch(this.value)" data-i18n-placeholder="search_placeholder" placeholder="Buscar códigos..." class="block w-full h-full pl-9 pr-3 py-1 border border-slate-700 rounded-lg leading-5 bg-slate-900/80 backdrop-blur-sm text-slate-300 placeholder-slate-500 focus:outline-none focus:bg-slate-800 focus:border-blue-500 transition-colors text-xs shadow-md">
+        </div>
+    </header>
+
+    <!-- ÁREA PRINCIPAL XATFRAME (100% Bloqueada para clics) -->
+    <main class="absolute top-[91px] left-0 w-[1303px] h-[487px] pointer-events-none">
+
+        <!-- PANEL IZQUIERDO (CUADRO 1: DETALLES) -->
+        <aside id="left-panel" class="absolute top-[33px] left-[40px] w-[229px] h-[408px] overflow-hidden pointer-events-none transition-opacity duration-300">
+            <!-- Escala CSS Exacta que ya mantenías: Ancho interno 380px escalado al 60.2% -> 229px -->
+            <div style="width: 380px; transform: scale(0.602); transform-origin: top left; position: absolute; top: 0; left: 0;">
+                
+                <!-- NEWPOWER: DETALLES (INTACTO) -->
+                <section id="section-details" class="bg-slate-900 rounded-2xl shadow-2xl border border-slate-800 overflow-hidden w-full">
+                    <div class="bg-slate-800/50 p-6 border-b border-slate-800 flex items-center justify-between">
+                        <h2 class="text-2xl font-bold text-white flex items-center gap-3">
+                            <img src="https://raw.githubusercontent.com/eamxat/Images/2dea92e310c648a54e83ac6030569c8a5209d01e/powers.svg" alt="Powers icon" class="h-8 w-8 object-contain"> <span data-i18n="power_details">Power Nuevo</span>
+                        </h2>
+                        <div id="t-status-badge"></div>
+                    </div>
+                    
+                    <div class="overflow-hidden">
+                        <table class="w-full text-left border-collapse">
+                            <tbody class="divide-y divide-slate-800 text-base">
+                                <tr class="hover:bg-slate-800/30 transition-colors">
+                                    <th data-i18n="id" class="py-4 px-6 bg-slate-900/50 font-semibold w-1/3 text-slate-400 uppercase text-xs tracking-wider">ID</th>
+                                    <td class="py-4 px-6 font-mono text-blue-300 font-medium" id="t-id"></td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/30 transition-colors">
+                                    <th data-i18n="power" class="py-4 px-6 bg-slate-900/50 font-semibold w-1/3 text-slate-400 uppercase text-xs tracking-wider">Power</th>
+                                    <td class="py-4 px-6">
+                                        <div class="flex items-center gap-4">
+                                            <div class="inline-block p-1 bg-slate-800 rounded-xl border border-slate-700 shadow-inner">
+                                                <div class="sprite-container mx-auto bg-slate-900 rounded-lg">
+                                                    <img id="t-img" alt="Main Power" class="sprite-image hidden">
+                                                </div>
+                                            </div>
+                                            <div class="relative inline-flex items-center justify-center">
+                                                <img src="https://raw.githubusercontent.com/eamxat/Images/cbdc25a3781998d3c1a442304a77968cc264ad4f/Newicon.svg" alt="New icon" class="h-16 w-16 object-contain new-crystal-icon">
+                                                <span class="new-crystal-sheen"></span>
+                                                <img src="https://raw.githubusercontent.com/eamxat/Images/860f677d5edbde9c4b9d2a08492a76bbb7920334/brillo2.svg" alt="" class="absolute top-1.5 right-0.5 w-6 h-6 object-contain pointer-events-none animate-new-sparkle-top">
+                                                <img src="https://raw.githubusercontent.com/eamxat/Images/860f677d5edbde9c4b9d2a08492a76bbb7920334/brillo2.svg" alt="" class="absolute bottom-1.5 left-0.5 w-5 h-5 object-contain pointer-events-none animate-new-sparkle-bottom">
+                                            </div>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/30 transition-colors">
+                                    <th data-i18n="name" class="py-4 px-6 bg-slate-900/50 font-semibold w-1/3 text-slate-400 uppercase text-xs tracking-wider">Nombre</th>
+                                    <td class="py-4 px-6 font-bold text-white text-xl capitalize tracking-wide" id="t-name"></td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/30 transition-colors">
+                                    <th data-i18n="desc" class="py-4 px-6 bg-slate-900/50 font-semibold w-1/3 text-slate-400 uppercase text-xs tracking-wider">Descripción</th>
+                                    <td class="py-4 px-6 text-slate-300 leading-relaxed" id="t-desc"></td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/30 transition-colors">
+                                    <th data-i18n="store_status" class="py-4 px-6 bg-slate-900/50 font-semibold w-1/3 text-slate-400 uppercase text-xs tracking-wider">Store Status</th>
+                                    <td class="py-4 px-6 font-medium" id="t-store"></td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/30 transition-colors">
+                                    <th data-i18n="price" class="py-4 px-6 bg-slate-900/50 font-semibold w-1/3 text-slate-400 uppercase text-xs tracking-wider">Precio</th>
+                                    <td class="py-4 px-6 font-extrabold text-emerald-400 text-2xl tracking-tight" id="t-price"></td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/30 transition-colors hidden" id="row-countdown">
+                                    <th data-i18n="release" class="py-4 px-6 bg-slate-900/50 font-semibold w-1/3 text-slate-400 uppercase text-xs tracking-wider">Lanzamiento</th>
+                                    <td class="py-4 px-6">
+                                        <div id="t-countdown-status" class="text-sm font-medium text-slate-300 mb-1 capitalize"></div>
+                                        <div id="t-countdown-timer" class="font-mono text-xl text-amber-400 font-bold tracking-wider"></div>
+                                        <div data-i18n="delay_msg" class="text-[10px] text-slate-500/70 mt-1 italic">Puede tener un delay de 1-2 segundos</div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- ACES: DETALLES (MISMA ESTRUCTURA, DIMENSIONES Y ESTILO QUE NEWPOWER) -->
+                <section id="section-aces-details" class="hidden bg-slate-900 rounded-2xl shadow-2xl border border-slate-800 overflow-hidden w-full">
+                    <div class="bg-slate-800/50 p-6 border-b border-slate-800 flex items-center justify-between">
+                        <h2 class="text-2xl font-bold text-white flex items-center gap-3">
+                            <img src="https://raw.githubusercontent.com/eamxat/Images/5c606840045ef9b45be87c6c3e372347be5a7398/aces.svg" alt="ACES icon" class="h-8 w-8 object-contain shrink-0"> <span data-i18n="aces_title">Nuevo ACES</span>
+                        </h2>
+                        <div id="aces-status-badge"></div>
+                    </div>
+
+                    <!-- Estado de carga / error / vacío -->
+                    <div id="aces-details-state" class="hidden py-16 px-6 text-center"></div>
+
+                    <!-- Tabla principal de ACES (idéntica a #section-details, limitada hasta Lanzamiento) -->
+                    <div id="aces-details-table-wrap" class="overflow-hidden">
+                        <table class="w-full text-left border-collapse">
+                            <tbody id="aces-details-tbody" class="divide-y divide-slate-800 text-base">
+                                <tr id="aces-row-id" class="hover:bg-slate-800/30 transition-colors hidden">
+                                    <th data-i18n="id" class="py-4 px-6 bg-slate-900/50 font-semibold w-1/3 text-slate-400 uppercase text-xs tracking-wider">ID</th>
+                                    <td class="py-4 px-6 font-mono text-blue-300 font-medium" id="aces-id"></td>
+                                </tr>
+                                <tr id="aces-row-img" class="hover:bg-slate-800/30 transition-colors">
+                                    <th data-i18n="aces" class="py-4 px-6 bg-slate-900/50 font-semibold w-1/3 text-slate-400 uppercase text-xs tracking-wider">ACES</th>
+                                    <td class="py-4 px-6">
+                                        <div class="flex items-center gap-4">
+                                            <div class="inline-block p-1 bg-slate-800 rounded-xl border border-slate-700 shadow-inner">
+                                                <div id="aces-img-box" class="sprite-container mx-auto bg-slate-900 rounded-lg">
+                                                    <img id="aces-img" alt="Nuevo ACES" class="sprite-image hidden">
+                                                </div>
+                                            </div>
+                                            <div class="relative inline-flex items-center justify-center">
+                                                <img src="https://raw.githubusercontent.com/eamxat/Images/cbdc25a3781998d3c1a442304a77968cc264ad4f/Newicon.svg" alt="New icon" class="h-16 w-16 object-contain new-crystal-icon">
+                                                <span class="new-crystal-sheen"></span>
+                                                <img src="https://raw.githubusercontent.com/eamxat/Images/860f677d5edbde9c4b9d2a08492a76bbb7920334/brillo2.svg" alt="" class="absolute top-1.5 right-0.5 w-6 h-6 object-contain pointer-events-none animate-new-sparkle-top">
+                                                <img src="https://raw.githubusercontent.com/eamxat/Images/860f677d5edbde9c4b9d2a08492a76bbb7920334/brillo2.svg" alt="" class="absolute bottom-1.5 left-0.5 w-5 h-5 object-contain pointer-events-none animate-new-sparkle-bottom">
+                                            </div>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr id="aces-row-name" class="hover:bg-slate-800/30 transition-colors hidden">
+                                    <th data-i18n="name" class="py-4 px-6 bg-slate-900/50 font-semibold w-1/3 text-slate-400 uppercase text-xs tracking-wider">Nombre</th>
+                                    <td class="py-4 px-6 font-bold text-white text-xl capitalize tracking-wide" id="aces-name"></td>
+                                </tr>
+                                <tr id="aces-row-desc" class="hover:bg-slate-800/30 transition-colors hidden">
+                                    <th data-i18n="desc" class="py-4 px-6 bg-slate-900/50 font-semibold w-1/3 text-slate-400 uppercase text-xs tracking-wider">Descripción</th>
+                                    <td class="py-4 px-6 text-slate-300 leading-relaxed" id="aces-desc"></td>
+                                </tr>
+                                <tr id="aces-row-store" class="hover:bg-slate-800/30 transition-colors hidden">
+                                    <th data-i18n="store_status" class="py-4 px-6 bg-slate-900/50 font-semibold w-1/3 text-slate-400 uppercase text-xs tracking-wider">Store Status</th>
+                                    <td class="py-4 px-6 font-medium" id="aces-store"></td>
+                                </tr>
+                                <tr id="aces-row-price" class="hover:bg-slate-800/30 transition-colors hidden">
+                                    <th data-i18n="price" class="py-4 px-6 bg-slate-900/50 font-semibold w-1/3 text-slate-400 uppercase text-xs tracking-wider">Precio</th>
+                                    <td class="py-4 px-6 font-extrabold text-emerald-400 text-2xl tracking-tight" id="aces-price"></td>
+                                </tr>
+                                <tr id="aces-row-fairtrade" class="hover:bg-slate-800/30 transition-colors hidden">
+                                    <th data-i18n="fairtrade" class="py-4 px-6 bg-slate-900/50 font-semibold w-1/3 text-slate-400 uppercase text-xs tracking-wider">FairTrade</th>
+                                    <td class="py-4 px-6 font-mono text-slate-300 font-medium" id="aces-fairtrade"></td>
+                                </tr>
+                                <tr id="aces-row-released" class="hover:bg-slate-800/30 transition-colors hidden">
+                                    <th data-i18n="release" class="py-4 px-6 bg-slate-900/50 font-semibold w-1/3 text-slate-400 uppercase text-xs tracking-wider">Lanzamiento</th>
+                                    <td class="py-4 px-6 text-slate-300 font-medium" id="aces-released"></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+                
+                <!-- Firma de diseño EAM96 -->
+                <div class="mt-4 text-center text-xs font-bold tracking-widest text-slate-500/50 uppercase pointer-events-none select-none">
+                    EAM96 XATFRAME DESIGN
+                </div>
+            </div>
+        </aside>
+
+        <!-- ZONA CENTRAL XAT (CUADRO 2: CHAT) -->
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[726px] h-[487px] shrink-0 pointer-events-none">
+            <!-- Esqueleto de Carga -->
+            <div id="loading" class="absolute inset-0 flex flex-col items-center justify-center -translate-y-12 animate-pulse-slow">
+                <div class="w-16 h-16 border-4 border-blue-500/30 border-t-blue-500 rounded-full animate-spin mb-6 shadow-[0_0_15px_rgba(59,130,246,0.5)]"></div>
+                <p data-i18n="loading" class="text-blue-400 font-semibold text-lg tracking-widest uppercase bg-slate-900/50 px-6 py-2 rounded-full backdrop-blur-sm">Cargando catálogo...</p>
+            </div>
+            <!-- Error -->
+            <div id="error" class="absolute inset-0 flex-col items-center justify-center -translate-y-12 hidden">
+                <div class="bg-red-500/10 border border-red-500/30 rounded-2xl p-8 max-w-md mx-auto backdrop-blur-sm text-center">
+                    <svg class="w-16 h-16 mx-auto mb-4 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+                    </svg>
+                    <h3 data-i18n="error_title" class="text-white font-bold text-xl mb-2">Oops! Algo salió mal.</h3>
+                    <p data-i18n="error_desc" class="text-red-300/80 font-medium text-sm mb-6">No pudimos conectar con la API para cargar el catálogo de datos.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- PANEL DERECHO (CUADRO 3: SMILIES/PAWNS/FRAMES) -->
+        <aside id="right-panel" class="absolute top-[30px] right-[0px] w-[272px] h-[473px] overflow-hidden pointer-events-none transition-opacity duration-300">
+            
+            <div id="content" class="hidden w-full h-full" style="width: 340px; transform: scale(0.8); transform-origin: top left; position: absolute; top: 0; left: 0;">
+                
+                <!-- NEWPOWER: Sección de Smilies (INTACTA) -->
+                <section id="section-smilies" class="bg-slate-900 rounded-2xl shadow-2xl border border-slate-800 p-5 w-full h-[590px] flex flex-col">
+                    <h2 class="text-xl font-bold text-white mb-4 border-b border-slate-800 pb-3 flex items-center gap-3 shrink-0">
+                        <img src="https://raw.githubusercontent.com/eamxat/Images/2dea92e310c648a54e83ac6030569c8a5209d01e/smile.svg" alt="Smile icon" class="h-6 w-6 object-contain"> <span data-i18n="smilies">Smilies</span>
+                    </h2>
+                    <div class="flex-1 w-full overflow-hidden">
+                        <!-- Grid fija para 6 elementos gigantes y legibles -->
+                        <div id="smileys-grid" class="grid grid-cols-2 gap-3 content-start w-full"></div>
+                    </div>
+                </section>
+
+                <!-- NEWPOWER: Sección de Pawns (INTACTA) -->
+                <section id="section-pawns" class="bg-slate-900 rounded-2xl shadow-2xl border border-slate-800 p-5 w-full h-[590px] hidden flex-col">
+                    <h2 class="text-xl font-bold text-white mb-4 border-b border-slate-800 pb-3 flex items-center gap-3 shrink-0">
+                        <img src="https://raw.githubusercontent.com/eamxat/Images/6c447ca322b75d2a2c26d004175b624913cc3929/pawn.svg" alt="Pawn icon" class="h-6 w-6 object-contain" style="image-rendering: auto;"> <span data-i18n="pawns">Pawns</span>
+                    </h2>
+                    <div class="flex-1 w-full overflow-hidden">
+                        <div id="pawns-grid" class="grid grid-cols-2 gap-3 content-start w-full"></div>
+                    </div>
+                </section>
+
+                <!-- NEWPOWER: Sección de Frames (dinámica: se alimenta de frames.json) -->
+                <section id="section-frames" class="bg-slate-900 rounded-2xl shadow-2xl border border-slate-800 p-5 w-full h-[590px] hidden flex-col">
+                    <h2 class="text-xl font-bold text-white mb-4 border-b border-slate-800 pb-3 flex items-center gap-3 shrink-0">
+                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2.5" /><rect x="7.5" y="7.5" width="9" height="9" rx="1.2" /></svg> <span data-i18n="frames">Frames</span>
+                    </h2>
+                    <div class="flex-1 w-full overflow-hidden">
+                        <div id="frames-grid" class="grid grid-cols-2 gap-3 content-start w-full"></div>
+                    </div>
+                </section>
+
+                <!-- ACES: 1. Sección de Frames (imágenes desde aces-frames.json en GitHub) -->
+                <section id="section-aces-frames" class="bg-slate-900 rounded-2xl shadow-2xl border border-slate-800 p-5 w-full h-[590px] hidden flex-col">
+                    <h2 class="text-xl font-bold text-white mb-4 border-b border-slate-800 pb-3 flex items-center gap-3 shrink-0">
+                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2.5" /><rect x="7.5" y="7.5" width="9" height="9" rx="1.2" /></svg> <span data-i18n="frames">Frames</span>
+                    </h2>
+                    <div class="flex-1 w-full overflow-hidden">
+                        <div id="aces-frames-grid" class="grid grid-cols-2 gap-3 content-start w-full"></div>
+                    </div>
+                </section>
+
+                <!-- ACES: 2. Sección de Smilies (mismo diseño y tarjetas que NewPower) -->
+                <section id="section-aces-smilies" class="bg-slate-900 rounded-2xl shadow-2xl border border-slate-800 p-5 w-full h-[590px] hidden flex-col">
+                    <h2 class="text-xl font-bold text-white mb-4 border-b border-slate-800 pb-3 flex items-center gap-3 shrink-0">
+                        <img src="https://raw.githubusercontent.com/eamxat/Images/2dea92e310c648a54e83ac6030569c8a5209d01e/smile.svg" alt="Smile icon" class="h-6 w-6 object-contain"> <span data-i18n="smilies">Smilies</span>
+                    </h2>
+                    <div class="flex-1 w-full overflow-hidden">
+                        <div id="aces-smileys-grid" class="grid grid-cols-2 gap-3 content-start w-full"></div>
+                    </div>
+                </section>
+
+                <!-- ACES: 3. Sección de Pawns (solo visible cuando existan) -->
+                <section id="section-aces-pawns" class="bg-slate-900 rounded-2xl shadow-2xl border border-slate-800 p-5 w-full h-[590px] hidden flex-col">
+                    <h2 class="text-xl font-bold text-white mb-4 border-b border-slate-800 pb-3 flex items-center gap-3 shrink-0">
+                        <img src="https://raw.githubusercontent.com/eamxat/Images/6c447ca322b75d2a2c26d004175b624913cc3929/pawn.svg" alt="Pawn icon" class="h-6 w-6 object-contain" style="image-rendering: auto;"> <span data-i18n="pawns">Pawns</span>
+                    </h2>
+                    <div class="flex-1 w-full overflow-hidden">
+                        <div id="aces-pawns-grid" class="grid grid-cols-2 gap-3 content-start w-full"></div>
+                    </div>
+                </section>
+
+            </div>
+        </aside>
+
+    </main>
+  </div>
+
+  <script>
+    // --- SISTEMA DE TRADUCCIÓN GLOBAL ---
+    const i18n = {
+        es: {
+            smilies: "Smilies",
+            pawns: "Pawns",
+            hide_ui: "Ocultar",
+            show_ui: "Mostrar ",
+            results: "Resultados:",
+            search_placeholder: "Buscar códigos...",
+            search_copied: "¡Código copiado con éxito!",
+            power_details: "Power Nuevo",
+            appearance: "Apariencia",
+            theme_light: "Claro",
+            theme_dark: "Oscuro",
+            glass_opacity: "Opacidad Glass",
+            id: "ID",
+            power: "Power",
+            name: "Nombre",
+            desc: "Descripción",
+            store_status: "Store Status",
+            price: "Precio",
+            release: "Lanzamiento",
+            delay_msg: "Puede tener un delay de 1-2 segundos",
+            loading: "Cargando catálogo...",
+            error_title: "Oops! Algo salió mal.",
+            error_desc: "No pudimos conectar con la API para cargar el catálogo de datos.",
+            no_matches: "No hay coincidencias",
+            copied: "✔ Copiado",
+            no_image: "Sin imagen",
+            interact_msg: "Interactúa desde buscador superior",
+            time_rem: "Tiempo Restante",
+            released: "¡Lanzado!",
+            unknown: "Desconocido",
+            unknown_state: "Estado desconocido",
+            no_desc: "Sin descripción disponible.",
+            no_smilies: "No se encontraron smilies.",
+            no_pawns: "No se encontraron pawns.",
+            aces: "ACES",
+            aces_title: "Nuevo ACES",
+            fairtrade: "FairTrade",
+            categories: "Categorías",
+            frames: "Frames",
+            aces_loading: "Cargando ACES...",
+            aces_error: "No se pudo cargar la información de ACES.",
+            aces_retry: "Reintentar",
+            aces_empty: "No hay información de ACES disponible.",
+            aces_back: "Volver a Nuevo Power",
+            aces_back_btn: "Volver",
+            aces_open: "Ver Nuevo ACES"
+        },
+        en: {
+            smilies: "Smilies",
+            pawns: "Pawns",
+            hide_ui: "Hide",
+            show_ui: "Show",
+            results: "Results:",
+            search_placeholder: "Search codes...",
+            search_copied: "Code copied successfully!",
+            power_details: "New Power",
+            appearance: "Appearance",
+            theme_light: "Light",
+            theme_dark: "Dark",
+            glass_opacity: "Glass Opacity",
+            id: "ID",
+            power: "Power",
+            name: "Name",
+            desc: "Description",
+            store_status: "Store Status",
+            price: "Price",
+            release: "Release",
+            delay_msg: "May have a 1-2 second delay",
+            loading: "Loading catalog...",
+            error_title: "Oops! Something went wrong.",
+            error_desc: "We couldn't connect to the API to load the data catalog.",
+            no_matches: "No matches found",
+            copied: "✔ Copied",
+            no_image: "No image",
+            interact_msg: "Interact from top search",
+            time_rem: "Time Remaining",
+            released: "Released!",
+            unknown: "Unknown",
+            unknown_state: "Unknown state",
+            no_desc: "No description available.",
+            no_smilies: "No smilies found.",
+            no_pawns: "No pawns found.",
+            aces: "ACES",
+            aces_title: "New ACES",
+            fairtrade: "FairTrade",
+            categories: "Categories",
+            frames: "Frames",
+            aces_loading: "Loading ACES...",
+            aces_error: "Could not load ACES information.",
+            aces_retry: "Retry",
+            aces_empty: "No ACES information available.",
+            aces_back: "Back to New Power",
+            aces_back_btn: "Back",
+            aces_open: "View New ACES"
+        }
+    };
+    
+    // Estado del idioma
+    let currentLang = 'es';
+
+    window.updateTranslations = function() {
+        document.querySelectorAll('[data-i18n]').forEach(el => {
+            const key = el.getAttribute('data-i18n');
+            if (i18n[currentLang][key]) el.textContent = i18n[currentLang][key];
+        });
+        document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+            const key = el.getAttribute('data-i18n-placeholder');
+            if (i18n[currentLang][key]) el.placeholder = i18n[currentLang][key];
+        });
+        document.querySelectorAll('[data-i18n-title]').forEach(el => {
+            const key = el.getAttribute('data-i18n-title');
+            if (i18n[currentLang][key]) el.title = i18n[currentLang][key];
+        });
+    };
+
+    window.toggleLanguage = function() {
+        currentLang = currentLang === 'es' ? 'en' : 'es';
+        document.getElementById('lang-indicator').textContent = currentLang === 'es' ? 'EN' : 'ES';
+        window.updateTranslations();
+        
+        // Actualizar botón de toggle UI
+        const btnToggle = document.getElementById('top-btn-toggle');
+        if (btnToggle) {
+            const isVisible = window.uiVisible;
+            btnToggle.innerHTML = `<svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="${isVisible ? 'M15 12a3 3 0 11-6 0 3 3 0 016 0z' : 'M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21'}" /></svg> <span data-i18n="${isVisible ? 'hide_ui' : 'show_ui'}">${i18n[currentLang][isVisible ? 'hide_ui' : 'show_ui']}</span>`;
+        }
+    };
+
+    // ESTADOS GLOBALES DE NAVEGACIÓN Y BÚSQUEDA
+    window.currentRightView = 'smilies';
+    window.currentPage = 0;
+    const ITEMS_PER_PAGE = 6; // Exacto para 2 columnas x 3 filas maximizadas
+    window.apiSearchData = [];
+    window.uiVisible = true;
+
+    // --- TOGGLE UI COMPLETA ---
+    window.toggleUI = function() {
+        window.uiVisible = !window.uiVisible;
+        const lp = document.getElementById('left-panel');
+        const rp = document.getElementById('right-panel');
+        const btn = document.getElementById('top-btn-toggle');
+        
+        if (window.uiVisible) {
+            lp.classList.remove('opacity-0');
+            rp.classList.remove('opacity-0');
+            btn.innerHTML = `<svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" /></svg> <span data-i18n="hide_ui">${i18n[currentLang].hide_ui}</span>`;
+            btn.classList.replace('bg-slate-700', 'bg-slate-800');
+            btn.classList.replace('text-white', 'text-slate-300');
+        } else {
+            lp.classList.add('opacity-0');
+            rp.classList.add('opacity-0');
+            btn.innerHTML = `<svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21" /></svg> <span data-i18n="show_ui">${i18n[currentLang].show_ui}</span>`;
+            btn.classList.replace('bg-slate-800', 'bg-slate-700');
+            btn.classList.replace('text-slate-300', 'text-white');
+        }
+    };
+
+    // --- SISTEMA DE CONTROL DE VISTAS ---
+    window.switchRightView = function(view) {
+        window.currentRightView = view;
+        window.currentPage = 0; // Resetear página al cambiar tab
+        
+        const secSmilies = document.getElementById('section-smilies');
+        const secPawns = document.getElementById('section-pawns');
+        const btnS = document.getElementById('top-btn-smilies');
+        const btnP = document.getElementById('top-btn-pawns');
+
+        if (view === 'smilies') {
+            secSmilies.classList.remove('hidden');
+            secSmilies.classList.add('flex');
+            secPawns.classList.add('hidden');
+            secPawns.classList.remove('flex');
+            
+            btnS.classList.replace('bg-transparent', 'bg-blue-600');
+            btnS.classList.replace('border-transparent', 'border-blue-500');
+            btnS.classList.replace('text-slate-400', 'text-white');
+            btnS.classList.remove('opacity-80', 'hover:bg-slate-800');
+            
+            btnP.classList.replace('bg-blue-600', 'bg-transparent');
+            btnP.classList.replace('border-blue-500', 'border-transparent');
+            btnP.classList.replace('text-white', 'text-slate-400');
+            btnP.classList.add('opacity-80', 'hover:bg-slate-800');
+        } else {
+            secPawns.classList.remove('hidden');
+            secPawns.classList.add('flex');
+            secSmilies.classList.add('hidden');
+            secSmilies.classList.remove('flex');
+            
+            btnP.classList.replace('bg-transparent', 'bg-blue-600');
+            btnP.classList.replace('border-transparent', 'border-blue-500');
+            btnP.classList.replace('text-slate-400', 'text-white');
+            btnP.classList.remove('opacity-80', 'hover:bg-slate-800');
+            
+            btnS.classList.replace('bg-blue-600', 'bg-transparent');
+            btnS.classList.replace('border-blue-500', 'border-transparent');
+            btnS.classList.replace('text-white', 'text-slate-400');
+            btnS.classList.add('opacity-80', 'hover:bg-slate-800');
+        }
+        updatePaginationUI();
+    };
+
+    // --- SISTEMA DE PAGINACIÓN ---
+    // Mapa vista -> grid (Smilies/Pawns intactos; Frames y ACES resueltos por extensión)
+    window.getActiveGridId = function() {
+        const v = window.currentRightView;
+        return v === 'smilies' ? 'smileys-grid' : (v === 'frames' ? 'frames-grid' : 'pawns-grid');
+    };
+
+    function updatePaginationUI() {
+        const gridId = window.getActiveGridId();
+        const grid = gridId ? document.getElementById(gridId) : null;
+        if (!grid) {
+            document.getElementById('page-indicator').textContent = '1/1';
+            return;
+        }
+        const cards = grid.children;
+        const totalItems = cards.length;
+        const totalPages = Math.max(1, Math.ceil(totalItems / ITEMS_PER_PAGE));
+        
+        if (window.currentPage >= totalPages) window.currentPage = totalPages - 1;
+        
+        const start = window.currentPage * ITEMS_PER_PAGE;
+        const end = start + ITEMS_PER_PAGE;
+        
+        for (let i = 0; i < cards.length; i++) {
+            if (i >= start && i < end) {
+                cards[i].style.display = 'flex';
+            } else {
+                cards[i].style.display = 'none';
+            }
+        }
+        
+        document.getElementById('page-indicator').textContent = `${window.currentPage + 1}/${totalPages}`;
+    }
+
+    window.nextPage = function() {
+        const gridId = window.getActiveGridId();
+        const grid = gridId ? document.getElementById(gridId) : null;
+        if (!grid) return;
+        const totalItems = grid.children.length;
+        const totalPages = Math.ceil(totalItems / ITEMS_PER_PAGE);
+        if (window.currentPage < totalPages - 1) {
+            window.currentPage++;
+            updatePaginationUI();
+        }
+    };
+
+    window.prevPage = function() {
+        if (window.currentPage > 0) {
+            window.currentPage--;
+            updatePaginationUI();
+        }
+    };
+
+    // --- BÚSQUEDA EN TIEMPO REAL CON IMÁGENES EXACTAS DE LA API ---
+    window.doTopSearch = function(query) {
+        const normalContent = document.getElementById('top-normal-content');
+        const resultsWrapper = document.getElementById('search-horizontal-results');
+        const resultsContainer = document.getElementById('search-results-container');
+        
+        resultsContainer.innerHTML = '';
+        
+        if (!query.trim()) {
+            resultsWrapper.classList.add('hidden');
+            resultsWrapper.classList.remove('flex');
+            normalContent.style.display = 'flex';
+            return;
+        }
+        
+        normalContent.style.display = 'none'; 
+        resultsWrapper.classList.remove('hidden');
+        resultsWrapper.classList.add('flex');
+        
+        const term = query.toLowerCase();
+        const results = window.apiSearchData.filter(d => d.name.toLowerCase().includes(term) || d.code.toLowerCase().includes(term));
+        
+        if (results.length === 0) {
+            resultsContainer.innerHTML = `<span class="text-xs text-slate-500 italic" data-i18n="no_matches">${i18n[currentLang].no_matches}</span>`;
+        } else {
+            results.slice(0, 10).forEach(r => {
+                const btn = document.createElement('button');
+                btn.className = 'px-3 py-1 bg-slate-800 hover:bg-slate-700 border border-slate-600 rounded flex items-center gap-2 text-xs text-white transition-colors whitespace-nowrap shrink-0 group pointer-events-auto';
+                
+                // Imagen real de la API
+                const imgNode = `<img src="${r.imgUrl}" class="w-5 h-5 object-contain" style="image-rendering: auto;">`;
+                
+                btn.innerHTML = `${imgNode} <span class="font-medium ml-1">${r.name}</span> <span class="text-emerald-400 font-mono bg-emerald-400/10 px-1.5 py-0.5 rounded shadow-inner group-hover:bg-emerald-400/20">${r.code}</span>`;
+                btn.onclick = () => window.topCopyCode(r.code, btn);
+                resultsContainer.appendChild(btn);
+            });
+        }
+    };
+
+    window.topCopyCode = function(text, btnElement) {
+        const textarea = document.createElement('textarea');
+        textarea.value = text;
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.select();
+        try {
+            document.execCommand('copy');
+            const originalHtml = btnElement.innerHTML;
+            
+            btnElement.innerHTML = `<span class="text-emerald-400 font-bold px-2 py-0.5" data-i18n="copied">${i18n[currentLang].copied}</span>`;
+            btnElement.classList.replace('border-slate-600', 'border-emerald-500');
+            btnElement.classList.replace('bg-slate-800', 'bg-emerald-900/40');
+            
+            const searchInput = document.getElementById('top-search');
+            searchInput.placeholder = i18n[currentLang].search_copied;
+            
+            setTimeout(() => {
+                btnElement.innerHTML = originalHtml;
+                btnElement.classList.replace('border-emerald-500', 'border-slate-600');
+                btnElement.classList.replace('bg-emerald-900/40', 'bg-slate-800');
+                searchInput.placeholder = i18n[currentLang].search_placeholder;
+            }, 1200);
+        } catch(e) {
+            console.error(e);
+        }
+        document.body.removeChild(textarea);
+    };
+
+    const loadingEl = document.getElementById('loading');
+    const contentEl = document.getElementById('content');
+    const errorEl = document.getElementById('error');
+
+    const tId = document.getElementById('t-id');
+    const tImg = document.getElementById('t-img');
+    const tName = document.getElementById('t-name');
+    const tDesc = document.getElementById('t-desc');
+    const tStatusBadge = document.getElementById('t-status-badge');
+    const tStore = document.getElementById('t-store');
+    const tPrice = document.getElementById('t-price');
+
+    const rowCountdown = document.getElementById('row-countdown');
+    const tCountdownStatus = document.getElementById('t-countdown-status');
+    const tCountdownTimer = document.getElementById('t-countdown-timer');
+    let countdownInterval;
+
+    const smileysGrid = document.getElementById('smileys-grid');
+    const pawnsGrid = document.getElementById('pawns-grid');
+
+    function showView(view) {
+        loadingEl.classList.add('hidden');
+        contentEl.classList.add('hidden');
+        errorEl.classList.add('hidden');
+        errorEl.classList.remove('flex');
+        
+        if(view === 'loading') loadingEl.classList.remove('hidden');
+        if(view === 'content') contentEl.classList.remove('hidden');
+        if(view === 'error') {
+            errorEl.classList.remove('hidden');
+            errorEl.classList.add('flex');
+        }
+    }
+
+    // Card optimizada para eliminar espacios huecos, alinear verticalmente y mantener imágenes grandes
+    function createImageCard(topText, imageUrl, bottomText, containerElement) {
+        const card = document.createElement('div');
+        // Rediseño de card: justify-center (centra el contenido) y gap-1.5 (une los elementos visualmente)
+        card.className = 'w-full h-[145px] group bg-slate-800/50 border border-slate-700/50 rounded-xl p-2 flex flex-col items-center justify-center gap-1.5 shadow-sm relative';
+        
+        const topSpan = document.createElement('span');
+        topSpan.className = 'text-sm font-bold text-white w-full text-center truncate capitalize shrink-0 leading-tight';
+        topSpan.title = topText;
+        topSpan.textContent = topText;
+
+        const imgContainer = document.createElement('div');
+        // flex-1 permite que el contenedor abrace la imagen. Eliminamos márgenes excesivos para compactar.
+        imgContainer.className = 'sprite-container mx-auto bg-slate-900 rounded-lg shadow-inner flex-1 w-full flex items-center justify-center p-1 min-h-0';
+        
+        const img = document.createElement('img');
+        img.src = imageUrl;
+        img.alt = topText;
+        // !static, !w-full, !h-full, !object-contain sobreescriben la posición left:0 absoluta del CSS base para centrar milimétricamente
+        img.className = "sprite-image !static !w-full !h-full !object-contain transition-transform duration-300 group-hover:scale-110 drop-shadow-md";
+        
+        img.onerror = function() {
+            if ((containerElement.id === 'pawns-grid' || containerElement.id === 'aces-pawns-grid') && this.src.includes('_80')) {
+                this.src = this.src.replace('_80', '_40');
+                return;
+            }
+            this.style.display = 'none';
+            imgContainer.classList.add('flex', 'items-center', 'justify-center');
+            const fallbackText = document.createElement('span');
+            fallbackText.className = 'text-[10px] text-slate-500 font-medium text-center px-1';
+            fallbackText.innerHTML = `<span data-i18n="no_image">${i18n[currentLang].no_image}</span>`;
+            imgContainer.appendChild(fallbackText);
+        };
+
+        const bottomSpan = document.createElement('span');
+        bottomSpan.className = 'copyable-code text-[11px] font-mono font-semibold text-slate-300 bg-slate-900/80 px-2 py-1.5 rounded-lg w-full text-center truncate border border-slate-700 select-none shrink-0 transition-colors group-hover:border-slate-500 group-hover:text-white cursor-pointer pointer-events-auto';
+        bottomSpan.textContent = bottomText;
+        bottomSpan.title = i18n[currentLang].interact_msg; 
+        bottomSpan.setAttribute('data-i18n-title', 'interact_msg');
+
+        const copyCardCode = function(e) {
+            e.stopPropagation();
+            if (!window.uiVisible) return;
+            const textarea = document.createElement('textarea');
+            textarea.value = bottomText;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                bottomSpan.textContent = i18n[currentLang].copied;
+                setTimeout(() => {
+                    bottomSpan.textContent = bottomText;
+                }, 1200);
+            } catch (err) {
+                console.error(err);
+            }
+            document.body.removeChild(textarea);
+        };
+
+        bottomSpan.onclick = copyCardCode;
+        card.onclick = copyCardCode;
+
+        imgContainer.appendChild(img);
+        card.appendChild(topSpan);
+        card.appendChild(imgContainer);
+        card.appendChild(bottomSpan);
+        containerElement.appendChild(card);
+    }
+
+    async function cargarCountdown() {
+        try {
+            const res = await fetch("https://api.xatblog.net/countdown", {
+                headers: { 'accept': '*/*' }
+            });
+            if (!res.ok) throw new Error(`Error HTTP Countdown: ${res.status}`);
+            const data = await res.json();
+
+            if (data.code === 200) {
+                rowCountdown.classList.remove('hidden'); 
+                
+                let apiStatus = data.status || i18n[currentLang].unknown_state;
+                if (apiStatus.toLowerCase() === "will be released") {
+                    tCountdownStatus.innerHTML = `<span data-i18n="time_rem">${i18n[currentLang].time_rem}</span>`;
+                } else {
+                    tCountdownStatus.textContent = apiStatus;
+                }
+
+                if (data.status_code === 'counting' && data.remaining_int) {
+                    const targetTime = Date.now() + (parseInt(data.remaining_int, 10) * 1000);
+                    
+                    if (countdownInterval) clearInterval(countdownInterval);
+
+                    const updateTimer = () => {
+                        const timeLeft = Math.floor((targetTime - Date.now()) / 1000);
+
+                        if (timeLeft <= 0) {
+                            tCountdownTimer.innerHTML = `<span data-i18n="released">${i18n[currentLang].released}</span>`;
+                            tCountdownTimer.classList.remove('text-amber-400');
+                            tCountdownTimer.classList.add('text-emerald-400');
+                            clearInterval(countdownInterval);
+                            return;
+                        }
+                        
+                        const d = Math.floor(timeLeft / (3600 * 24));
+                        const h = Math.floor((timeLeft % (3600 * 24)) / 3600).toString().padStart(2, '0');
+                        const m = Math.floor((timeLeft % 3600) / 60).toString().padStart(2, '0');
+                        const s = Math.floor(timeLeft % 60).toString().padStart(2, '0');
+                        
+                        let timeString = `${h}:${m}:${s}`;
+                        if (d > 0) timeString = `${d}d ` + timeString; 
+                        
+                        tCountdownTimer.textContent = timeString;
+                    };
+
+                    updateTimer(); 
+                    countdownInterval = setInterval(updateTimer, 1000); 
+                } else {
+                    tCountdownTimer.textContent = "";
+                }
+            }
+        } catch (error) {
+            console.error("Error obteniendo countdown:", error);
+            rowCountdown.classList.add('hidden'); 
+        }
+    }
+
+    async function cargarDatos() {
+        showView('loading');
+        window.apiSearchData = []; 
+        
+        try {
+            const res = await fetch("https://illuxat.com/api/latestpower");
+            
+            if (!res.ok) throw new Error(`Error HTTP: ${res.status}`);
+            
+            const json = await res.json();
+            const item = json.data.latest;
+            window.latestItem = item; // usado por la extensión de Frames (filtro opcional por powerId)
+
+            tId.innerHTML = item?.Id || `<span data-i18n="unknown">${i18n[currentLang].unknown}</span>`;
+            tName.innerHTML = item?.Name || `<span data-i18n="unknown">${i18n[currentLang].unknown}</span>`;
+            tDesc.innerHTML = item?.Descriptions?.shortDescription || `<span data-i18n="no_desc">${i18n[currentLang].no_desc}</span>`;
+            tStore.innerHTML = item?.StoreStatus || `<span data-i18n="unknown">${i18n[currentLang].unknown}</span>`;
+            tPrice.innerHTML = item?.Prices?.store ? item.Prices.store : `<span data-i18n="unknown">${i18n[currentLang].unknown}</span>`;
+
+            const statusText = item?.Status || "N/A";
+            tStatusBadge.innerHTML = `<span class="bg-blue-500/20 text-blue-400 py-1.5 px-4 rounded-full text-xs font-bold tracking-widest uppercase border border-blue-500/30 shadow-sm">${statusText}</span>`;
+
+            const primerSmiley = (item?.Smileys && item.Smileys.length > 0) ? item.Smileys[0] : null;
+            if (primerSmiley) {
+                tImg.src = `https://s0.xat.com/web_gear/chat/GetStrip8.php?c=a_(${primerSmiley})_80`;
+                tImg.style.display = 'block';
+                tImg.onerror = function() { this.style.display = 'none'; };
+            } else {
+                tImg.style.display = 'none';
+            }
+
+            smileysGrid.innerHTML = ''; 
+            if (item?.Smileys && Array.isArray(item.Smileys)) {
+                item.Smileys.forEach(nombre => {
+                    const imgUrl = `https://s0.xat.com/web_gear/chat/GetStrip8.php?c=a_(${nombre})_80`;
+                    createImageCard(nombre, imgUrl, `(${nombre})`, smileysGrid);
+                    
+                    window.apiSearchData.push({ type: 'Smiley', name: nombre, code: `(${nombre})`, imgUrl: imgUrl });
+                });
+            } else {
+                smileysGrid.innerHTML = `<p class="col-span-full text-slate-500 text-sm italic py-4 text-center"><span data-i18n="no_smilies">${i18n[currentLang].no_smilies}</span></p>`;
+            }
+
+            pawnsGrid.innerHTML = ''; 
+            if (item?.Pawns && typeof item.Pawns === 'object') {
+                const pawnsEntries = Object.entries(item.Pawns); 
+
+                if (pawnsEntries.length > 0) {
+                    pawnsEntries.forEach(([code, nombre]) => {
+                        const powerName = item.Name || i18n[currentLang].unknown;
+                        
+                        let validSmileyName = nombre;
+                        if (!validSmileyName || String(validSmileyName).trim() === '') {
+                            validSmileyName = (item.Smileys && item.Smileys.length > 0) ? item.Smileys[0] : powerName.toLowerCase();
+                        }
+                        
+                        const imgUrl = `https://s0.xat.com/web_gear/chat/GetStrip8.php?c=a_(${validSmileyName})_80`;
+                        createImageCard(powerName, imgUrl, `(hat#${code})`, pawnsGrid);
+                        
+                        window.apiSearchData.push({ type: 'Pawn', name: validSmileyName, code: `(hat#${code})`, imgUrl: imgUrl });
+                    });
+                } else {
+                    pawnsGrid.innerHTML = `<p class="col-span-full text-slate-500 text-sm italic py-4 text-center"><span data-i18n="no_pawns">${i18n[currentLang].no_pawns}</span></p>`;
+                }
+            } else {
+                pawnsGrid.innerHTML = `<p class="col-span-full text-slate-500 text-sm italic py-4 text-center"><span data-i18n="no_pawns">${i18n[currentLang].no_pawns}</span></p>`;
+            }
+
+            showView('content');
+            if (typeof window.onXatDataLoaded === 'function') { try { window.onXatDataLoaded(item); } catch (e) { console.error(e); } }
+            cargarCountdown();
+            updatePaginationUI();
+            
+            // Garantizar traducción tras cargar componentes dinámicos
+            window.updateTranslations();
+            
+        } catch (error) {
+            console.error("Error obteniendo datos:", error);
+            showView('error');
+        }
+    }
+
+    cargarDatos();
+
+    // --- PROTECCIÓN GLOBAL DE COPIA Y ANTI-DEVTOOLS ---
+    
+    // Deshabilitar el clic derecho en toda la página
+    document.addEventListener('contextmenu', function(e) {
+        e.preventDefault();
+    });
+
+    // Prevenir copiado manual desde teclado, aunque permitiendo el programático si hay selección interna
+    document.addEventListener('copy', function(e) {
+        if (e.target.tagName === 'TEXTAREA') return; 
+        
+        const selection = window.getSelection();
+        let isCopyable = false;
+        
+        if (selection.rangeCount > 0) {
+            const node = selection.focusNode;
+            if (node && node.parentElement && node.parentElement.classList.contains('copyable-code')) {
+                isCopyable = true;
+            }
+        }
+        
+        if (!isCopyable) {
+            e.preventDefault();
+        }
+    });
+
+    // Bloquear atajos de teclado para herramientas de desarrollo
+    document.addEventListener('keydown', function(e) {
+        // F12
+        if (e.key === 'F12' || e.keyCode === 123) { 
+            e.preventDefault(); 
+            return false; 
+        }
+        // Ctrl+Shift+I / J / C (Inspeccionar, Consola, Inspector de Elementos)
+        if (e.ctrlKey && e.shiftKey && (e.key === 'I' || e.key === 'i' || e.key === 'J' || e.key === 'j' || e.key === 'C' || e.key === 'c')) { 
+            e.preventDefault(); 
+            return false; 
+        }
+        // Ctrl+U (Ver código fuente)
+        if (e.ctrlKey && (e.key === 'U' || e.key === 'u')) { 
+            e.preventDefault(); 
+            return false; 
+        }
+
+        // Ctrl+C (Copiar) excepto si es permitido
+        if ((e.ctrlKey || e.metaKey) && (e.key === 'c' || e.key === 'C')) {
+            const selection = window.getSelection();
+            let isCopyable = false;
+            if (selection.rangeCount > 0) {
+                const node = selection.focusNode;
+                if (node && node.parentElement && node.parentElement.classList.contains('copyable-code')) {
+                    isCopyable = true;
+                }
+            }
+            if (!isCopyable && e.target.tagName !== 'TEXTAREA') {
+                e.preventDefault();
+            }
+        }
+    });
+
+    // Detección de DevTools (trampa del depurador para disuadir la inspección)
+    (function() {
+        setInterval(function() {
+            const before = new Date().getTime();
+            // Esta instrucción pausa la ejecución si las herramientas de desarrollador están abiertas
+            debugger;
+            const after = new Date().getTime();
+            // Si la pausa duró más de un tiempo razonable, asumimos que DevTools está abierto
+            if (after - before > 100) {
+                // Acción disuasoria: mostrar una pantalla en blanco y vaciar el body
+                document.body.innerHTML = '';
+                document.body.style.display = 'none';
+            }
+        }, 1000);
+    })();
+
+  </script>
+
+
+  <script>
+    // --- APARIENCIA: tema Light/Dark + opacidad del efecto Glass ---
+    (function () {
+        const KEY = 'xatframe-appearance';
+        const root = document.documentElement;
+        const panel = document.getElementById('appearance-panel');
+        const btn = document.getElementById('top-btn-appearance');
+        const range = document.getElementById('glass-range');
+        const label = document.getElementById('glass-value');
+        window.appTheme = 'dark';
+        window.appGlass = 100;
+
+        function save() {
+            try { localStorage.setItem(KEY, JSON.stringify({ theme: window.appTheme, glass: window.appGlass })); } catch (e) {}
+        }
+
+        window.setTheme = function (t) {
+            t = t === 'light' ? 'light' : 'dark';
+            window.appTheme = t;
+            if (t === 'light') root.setAttribute('data-theme', 'light'); else root.removeAttribute('data-theme');
+            document.querySelectorAll('[data-theme-opt]').forEach(b => {
+                const on = b.getAttribute('data-theme-opt') === t;
+                b.classList.toggle('is-active', on);
+                b.setAttribute('aria-pressed', on ? 'true' : 'false');
+            });
+            save();
+        };
+
+        window.setGlass = function (v) {
+            v = Math.min(100, Math.max(25, parseInt(v, 10) || 100));
+            window.appGlass = v;
+            root.style.setProperty('--g', String(v / 100));
+            if (range) range.value = v;
+            if (label) label.textContent = v + '%';
+            save();
+        };
+
+        const searchInput = document.getElementById('top-search');
+        const searchWrap = searchInput ? searchInput.parentElement : null;
+
+        function closePanel() {
+            panel.classList.add('hidden');
+            btn.setAttribute('aria-expanded', 'false');
+            if (searchWrap) searchWrap.classList.remove('ap-hide');
+        }
+
+        window.toggleAppearance = function (e) {
+            if (e) e.stopPropagation();
+            const open = panel.classList.toggle('hidden') === false;
+            btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+            if (searchWrap) searchWrap.classList.toggle('ap-hide', open);
+        };
+
+        document.addEventListener('click', closePanel);
+        document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closePanel(); });
+
+        // Restaurar preferencias guardadas
+        let saved = null;
+        try { saved = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) {}
+        window.setTheme(saved && saved.theme === 'light' ? 'light' : 'dark');
+        window.setGlass(saved && saved.glass ? saved.glass : 100);
+    })();
+  </script>
+  <!-- EFECTO NIEVE (se activa/desactiva con el icono del planeta) -->
+  <script>
+    (() => {
+      // =========================================
+      // CONFIGURACIÓN PRINCIPAL DE NIEVE REALISTA
+      // =========================================
+      const CONFIG = {
+        // URL del copo de nieve SVG personalizado
+        svgUrl: 'https://raw.githubusercontent.com/eamxat/Images/d7b5123c6de8e9d6acfac9e2a85d5be02c584aeb/snow.svg',
+
+        // Cantidad natural de copos (se adapta al tamaño de la pantalla)
+        baseFlakeCount: 155,
+        minFlakeCount: 75,
+        maxFlakeCount: 240,
+
+        // Proporción de copos SVG (18% copos detallados SVG, 82% copos de nieve suaves)
+        svgRatio: 0.18,
+
+        // 3 capas de profundidad con tamaños pequeños y realistas
+        layers: [
+          { weight: 0.52, dotMin: 2.2, dotMax: 5.0, svgMin: 9, svgMax: 14, depthMin: 0.05, depthMax: 0.35, spriteIdx: 0 },
+          { weight: 0.36, dotMin: 5.2, dotMax: 9.5, svgMin: 14, svgMax: 21, depthMin: 0.38, depthMax: 0.72, spriteIdx: 1 },
+          { weight: 0.12, dotMin: 10.0, dotMax: 16.5, svgMin: 21, svgMax: 28, depthMin: 0.75, depthMax: 1.0, spriteIdx: 2 }
+        ],
+
+        // Velocidad de caída (píxeles por segundo) según profundidad
+        minFallSpeed: 24,
+        maxFallSpeed: 82,
+
+        // Rango de desvanecimiento (fade out) en la parte inferior de la pantalla
+        fadeStartMin: 0.70,
+        fadeStartMax: 0.84,
+        fadeEndMin: 0.94,
+        fadeEndMax: 1.0
+      };
+
+      const canvas = document.getElementById('snow-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+
+      let width = window.innerWidth;
+      let height = window.innerHeight;
+      let dpr = Math.min(window.devicePixelRatio || 1, 2);
+      let flakes = [];
+      let lastTime = 0;
+      let elapsedTime = 0;
+      let isSnowActive = false; // La nieve inicia apagada: se activa con el clic en el planeta
+      let animationFrameId = null;
+
+      // =========================================
+      // PRE-RENDER DE TEXTURAS DE NIEVE REALISTA
+      // =========================================
+      function createSnowSprite(coreStop, midStop) {
+        const size = 64;
+        const offscreen = document.createElement('canvas');
+        offscreen.width = size;
+        offscreen.height = size;
+        const octx = offscreen.getContext('2d');
+
+        const half = size / 2;
+        const grad = octx.createRadialGradient(half, half, 0, half, half, half);
+        grad.addColorStop(0, 'rgba(255, 255, 255, 1)');
+        grad.addColorStop(coreStop, 'rgba(255, 255, 255, 0.92)');
+        grad.addColorStop(midStop, 'rgba(238, 247, 255, 0.32)');
+        grad.addColorStop(1, 'rgba(255, 255, 255, 0)');
+
+        octx.fillStyle = grad;
+        octx.fillRect(0, 0, size, size);
+        return offscreen;
+      }
+
+      // Texturas por profundidad: lejano (más definido), medio y cercano (suave)
+      const dotSprites = [
+        createSnowSprite(0.45, 0.78),
+        createSnowSprite(0.35, 0.72),
+        createSnowSprite(0.22, 0.62)
+      ];
+
+      // =========================================
+      // CARGA DEL COPO DE NIEVE SVG
+      // =========================================
+      const svgImage = new Image();
+      let svgLoaded = false;
+
+      svgImage.onload = () => { svgLoaded = true; };
+      svgImage.onerror = () => { svgLoaded = false; };
+      svgImage.src = CONFIG.svgUrl;
+
+      function randomRange(min, max) {
+        return Math.random() * (max - min) + min;
+      }
+
+      function pickDepthLayer() {
+        const r = Math.random();
+        let acc = 0;
+        for (let i = 0; i < CONFIG.layers.length; i++) {
+          acc += CONFIG.layers[i].weight;
+          if (r <= acc) return CONFIG.layers[i];
+        }
+        return CONFIG.layers[CONFIG.layers.length - 1];
+      }
+
+      // Brisa global orgánica que cambia suavemente con el tiempo (ráfagas reales)
+      function getGlobalWind(time) {
+        return (
+          Math.sin(time * 0.18) * 14 +
+          Math.sin(time * 0.43 + 1.4) * 7 +
+          Math.cos(time * 0.11) * 5
+        );
+      }
+
+      // =========================================
+      // CLASE PARA CADA COPO DE NIEVE
+      // =========================================
+      class Snowflake {
+        constructor(startRandomY = false) {
+          this.reset(startRandomY);
+        }
+
+        reset(startRandomY = false) {
+          const layer = pickDepthLayer();
+          this.isSvg = Math.random() < CONFIG.svgRatio;
+
+          if (this.isSvg) {
+            this.size = randomRange(layer.svgMin, layer.svgMax);
+          } else {
+            this.size = randomRange(layer.dotMin, layer.dotMax);
+          }
+
+          // Profundidad normalizada (0 = muy lejos, 1 = primer plano)
+          const minS = this.isSvg ? layer.svgMin : layer.dotMin;
+          const maxS = this.isSvg ? layer.svgMax : layer.dotMax;
+          const localRatio = (this.size - minS) / Math.max(0.1, maxS - minS);
+          this.depth = layer.depthMin + localRatio * (layer.depthMax - layer.depthMin);
+
+          // Posición inicial dispersa
+          this.x = randomRange(-40, width + 40);
+          this.y = startRandomY
+            ? randomRange(-30, height * 0.98)
+            : randomRange(-height * 0.25 - this.size, -this.size - 8);
+
+          // Velocidad vertical natural con ligera variación individual
+          const baseSpeed = CONFIG.minFallSpeed + this.depth * (CONFIG.maxFallSpeed - CONFIG.minFallSpeed);
+          this.vy = baseSpeed * randomRange(0.78, 1.22);
+
+          // Física de turbulencia y aleteo (dos armónicos para evitar movimiento robótico)
+          this.windFactor = (0.35 + this.depth * 0.85) * randomRange(0.75, 1.25);
+          this.driftOffset = randomRange(-8, 8);
+          this.flutterAmp1 = randomRange(10, 28) * (0.65 + this.depth * 0.5);
+          this.flutterFreq1 = randomRange(0.55, 1.35);
+          this.flutterPhase1 = randomRange(0, Math.PI * 2);
+
+          this.flutterAmp2 = randomRange(4, 12);
+          this.flutterFreq2 = randomRange(1.4, 2.6);
+          this.flutterPhase2 = randomRange(0, Math.PI * 2);
+
+          // Pequeña fluctuación vertical (el copo planea ligeramente con el aire)
+          this.bobAmp = randomRange(3, 10);
+          this.bobFreq = randomRange(0.8, 1.8);
+          this.bobPhase = randomRange(0, Math.PI * 2);
+
+          // Opacidad base acorde a la distancia
+          this.baseOpacity = this.isSvg
+            ? randomRange(0.50, 0.92) * (0.65 + this.depth * 0.35)
+            : randomRange(0.42, 0.90) * (0.6 + this.depth * 0.4);
+
+          // Zona personalizada de fade-out para que desaparezcan de forma orgánica
+          this.fadeStartRatio = randomRange(CONFIG.fadeStartMin, CONFIG.fadeStartMax);
+          this.fadeEndRatio = randomRange(CONFIG.fadeEndMin, CONFIG.fadeEndMax);
+
+          this.sprite = dotSprites[layer.spriteIdx];
+
+          // Rotación suave para los copos SVG (sin efecto pulse/escala)
+          this.angle = randomRange(0, Math.PI * 2);
+          this.rotationSpeed = randomRange(-0.9, 0.9);
+
+          this.currentOpacity = 0;
+        }
+
+        update(dt, elapsed, globalWind) {
+          // Caída con ligero planeo vertical
+          const verticalFlutter = Math.sin(elapsed * this.bobFreq + this.bobPhase) * this.bobAmp;
+          this.y += Math.max(8, this.vy + verticalFlutter) * dt;
+
+          // Movimiento horizontal realista: brisa global + deriva + doble aleteo sinusoidal
+          const swayVelocity =
+            Math.cos(elapsed * this.flutterFreq1 + this.flutterPhase1) * this.flutterAmp1 +
+            Math.cos(elapsed * this.flutterFreq2 + this.flutterPhase2) * this.flutterAmp2;
+
+          this.x += (globalWind * this.windFactor + this.driftOffset + swayVelocity) * dt;
+
+          if (this.isSvg) {
+            this.angle += this.rotationSpeed * dt;
+          }
+
+          // Cálculo del efecto FADE-IN (borde superior) y FADE-OUT (al caer al fondo)
+          let alphaFactor = 1;
+
+          // Fade-in sutil al entrar por arriba
+          const topFadeZone = Math.max(24, height * 0.06);
+          if (this.y < topFadeZone) {
+            alphaFactor = Math.max(0, Math.min(1, (this.y + this.size) / (topFadeZone + this.size)));
+          }
+
+          // Fade-out suave al acercarse al fondo hasta desaparecer por completo
+          const fadeStartY = height * this.fadeStartRatio;
+          const fadeEndY = height * this.fadeEndRatio;
+          if (this.y > fadeStartY) {
+            const progress = (this.y - fadeStartY) / Math.max(1, fadeEndY - fadeStartY);
+            const t = Math.max(0, Math.min(1, progress));
+            const smoothFade = 1 - (t * t * (3 - 2 * t));
+            alphaFactor *= smoothFade;
+          }
+
+          this.currentOpacity = this.baseOpacity * alphaFactor;
+
+          // Cuando el copo desaparece por completo al caer, reaparece arriba
+          if (this.y >= fadeEndY || this.y - this.size > height) {
+            this.reset(false);
+          }
+
+          // Envolver horizontalmente con margen cómodo
+          const margin = this.size + 40;
+          if (this.x > width + margin) {
+            this.x = -margin;
+          } else if (this.x < -margin) {
+            this.x = width + margin;
+          }
+        }
+
+        draw(context) {
+          if (this.currentOpacity <= 0.005) return;
+
+          const half = this.size / 2;
+          context.save();
+          context.globalAlpha = this.currentOpacity;
+
+          if (this.isSvg && svgLoaded) {
+            context.translate(this.x, this.y);
+            context.rotate(this.angle);
+            context.drawImage(svgImage, -half, -half, this.size, this.size);
+          } else {
+            context.drawImage(this.sprite, this.x - half, this.y - half, this.size, this.size);
+          }
+
+          context.restore();
+        }
+      }
+
+      // =========================================
+      // AJUSTE RESPONSIVO DEL LIENZO Y DENSIDAD
+      // =========================================
+      function getTargetFlakeCount() {
+        const areaFactor = (width * height) / (1280 * 720);
+        const scaled = Math.round(CONFIG.baseFlakeCount * Math.sqrt(areaFactor));
+        return Math.max(CONFIG.minFlakeCount, Math.min(CONFIG.maxFlakeCount, scaled));
+      }
+
+      function syncFlakeCount() {
+        const target = getTargetFlakeCount();
+        while (flakes.length < target) {
+          flakes.push(new Snowflake(true));
+        }
+        if (flakes.length > target) {
+          flakes.length = target;
+        }
+      }
+
+      function resizeCanvas() {
+        width = window.innerWidth;
+        height = window.innerHeight;
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+        canvas.style.width = `${width}px`;
+        canvas.style.height = `${height}px`;
+
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        syncFlakeCount();
+      }
+
+      // =========================================
+      // BUCLE PRINCIPAL DE ANIMACIÓN
+      // =========================================
+      function animate(timestamp) {
+        if (!isSnowActive) return;
+
+        try {
+          if (!lastTime) lastTime = timestamp;
+          const dt = Math.min((timestamp - lastTime) / 1000, 0.05);
+          lastTime = timestamp;
+          elapsedTime += dt;
+
+          // Limpiar lienzo manteniendo el fondo 100% transparente
+          ctx.clearRect(0, 0, width, height);
+
+          const globalWind = getGlobalWind(elapsedTime);
+
+          for (let i = 0; i < flakes.length; i++) {
+            flakes[i].update(dt, elapsedTime, globalWind);
+            flakes[i].draw(ctx);
+          }
+        } catch (err) {
+          console.error('Error en el bucle de nieve:', err);
+        }
+
+        animationFrameId = requestAnimationFrame(animate);
+      }
+
+      // =========================================
+      // ACTIVAR / DESACTIVAR NIEVE (clic en el icono del planeta)
+      // =========================================
+      window.toggleSnow = function () {
+        isSnowActive = !isSnowActive;
+
+        if (isSnowActive) {
+          resizeCanvas();
+          lastTime = 0;
+          animationFrameId = requestAnimationFrame(animate);
+        } else {
+          if (animationFrameId !== null) {
+            cancelAnimationFrame(animationFrameId);
+            animationFrameId = null;
+          }
+          ctx.clearRect(0, 0, width, height);
+        }
+
+        const btn = document.getElementById('top-btn-video');
+        if (btn) btn.setAttribute('aria-pressed', isSnowActive ? 'true' : 'false');
+      };
+
+      window.addEventListener('resize', () => {
+        resizeCanvas();
+        if (!isSnowActive) {
+          ctx.clearRect(0, 0, width, height);
+        }
+      });
+      resizeCanvas();
+    })();
+  </script>
+  <script id="xf-extensions">
+    // =====================================================================
+    // EXTENSIÓN XATFRAME: ACES DINÁMICO + GESTOR INDEPENDIENTE aces-frames.json
+    // - Mantiene NewPower 100% intacto (datos, DOM, estilos y navegación).
+    // - Detecta automáticamente cualquier lanzamiento ACES desde la API
+    //   analizando campos informativos (sin IDs ni nombres fijos).
+    // - Carga los frames de ACES exclusivamente desde aces-frames.json en GitHub.
+    // =====================================================================
+    (function () {
+        'use strict';
+
+        const $ = (id) => document.getElementById(id);
+        const tr = (k) => (i18n[currentLang] && i18n[currentLang][k]) || k;
+
+        // Texto localizable: "texto" | { es: "...", en: "..." }
+        function loc(v) {
+            if (typeof v === 'string') return v;
+            if (v && typeof v === 'object') {
+                const s = v[currentLang] || v.es || v.en || Object.values(v).find(x => typeof x === 'string');
+                return typeof s === 'string' ? s : '';
+            }
+            return (typeof v === 'number') ? String(v) : '';
+        }
+
+        // -------------------------------------------------------------
+        // CONFIGURACIÓN
+        // -------------------------------------------------------------
+        const ACES_URL = 'https://api.xatblog.net/latest';
+        const ACES_SVG_URL = 'https://raw.githubusercontent.com/eamxat/Images/5c606840045ef9b45be87c6c3e372347be5a7398/aces.svg';
+        const ACES_TIMEOUT_MS = 12000;
+        const ACES_CACHE_MS = 60000;
+        const ACES_REFRESH_MS = 300000; // Actualización automática periódica (5 min)
+        // Palabra clave independiente "ACES" (insensible a mayúsculas; evita falsos positivos como spaces/places/faces)
+        const ACES_KEYWORD_RE = /(?:^|[^a-z\u00C0-\u024F])aces(?:$|[^a-z\u00C0-\u024F])/i;
+        // Indicador descriptivo de frames/avframes asociado a lanzamientos ACES
+        const ACES_FRAMES_HINT_RE = /\b(av)?frames?\b/i;
+        // Puede sobrescribirse ANTES de este script con: window.XF_FRAMES_URL = '...'
+        const FRAMES_URL = (typeof window.XF_FRAMES_URL === 'string' && window.XF_FRAMES_URL) ? window.XF_FRAMES_URL : 'frames.json';
+
+        // =============================================================
+        // URL RAW DE GITHUB PARA FRAMES DE ACES (aces-frames.json)
+        // Sustituye TU_USUARIO y TU_REPOSITORIO por los de tu repositorio.
+        // Ejemplo: 'https://raw.githubusercontent.com/eamxat/Images/main/aces-frames.json'
+        // También puede sobrescribirse antes con: window.XF_ACES_FRAMES_URL = '...'
+        // =============================================================
+        const ACES_FRAMES_JSON_URL = (typeof window.XF_ACES_FRAMES_URL === 'string' && window.XF_ACES_FRAMES_URL)
+            ? window.XF_ACES_FRAMES_URL
+            : 'https://raw.githubusercontent.com/TU_USUARIO/TU_REPOSITORIO/main/aces-frames.json';
+        const ACES_FRAMES_LOCAL_FALLBACK_URL = 'aces-frames.json';
+        const ACES_FRAMES_STORAGE_KEY = 'xatframe-aces-frames-cache-v1';
+        const ACES_FRAMES_TIMEOUT_MS = 10000;
+        const ACES_FRAMES_CACHE_MS = 60000;
+
+        // Estado global de modo: 'newpower' | 'aces'
+        window.currentMode = 'newpower';
+        let savedNewPowerView = 'smilies';
+        let savedNewPowerSearchData = [];
+
+        // =============================================================
+        // 1) FRAMES (NewPower: frames.json | ACES: aces-frames.json en GitHub)
+        // =============================================================
+        const fState = {
+            list: [],              // Frames válidos de frames.json (NewPower)
+            npVisible: [],         // Frames aplicables a NewPower
+            acesVisible: [],       // Frames activos de ACES cargados desde aces-frames.json
+            token: 0,
+            ctrl: null,
+            npRenderedLang: null,
+            acesRenderedLang: null,
+            loaded: false
+        };
+
+        // Estado independiente para el gestor externo aces-frames.json
+        const afState = {
+            list: [],              // Frames validados, activos y ordenados desde aces-frames.json
+            version: null,         // Versión reportada en el JSON
+            signature: '',         // Huella para detectar cambios reales sin re-renders innecesarios
+            lastFetched: 0,        // Última consulta exitosa
+            inFlight: false,
+            loaded: false,
+            ok: false,
+            token: 0,
+            ctrl: null
+        };
+
+        function isOff(v) {
+            return v === false || v === 'false' || v === 0 || v === '0';
+        }
+
+        function resolveHttpUrl(raw, base) {
+            if (typeof raw !== 'string' || !raw.trim()) return null;
+            try {
+                const u = new URL(raw.trim(), base || document.baseURI);
+                return (u.protocol === 'http:' || u.protocol === 'https:') ? u.href : null;
+            } catch (e) {
+                return null;
+            }
+        }
+
+        function parseNewPowerFrames(json, jsonUrl) {
+            const root = Array.isArray(json) ? { frames: json } : json;
+            if (!root || typeof root !== 'object' || !Array.isArray(root.frames)) {
+                throw new Error('frames.json: se esperaba { "frames": [ ... ] }');
+            }
+            const settings = (root.settings && typeof root.settings === 'object') ? root.settings : {};
+            let imageBase = (typeof settings.imageBase === 'string') ? settings.imageBase.trim() : '';
+            if (imageBase && !imageBase.endsWith('/')) imageBase += '/';
+
+            const seen = new Set();
+            const out = [];
+            root.frames.forEach((f, idx) => {
+                if (!f || typeof f !== 'object') return;
+                if (isOff(f.enabled)) return;
+
+                const id = (typeof f.id === 'string' || typeof f.id === 'number') ? String(f.id).trim() : '';
+                if (!id || seen.has(id)) return;
+
+                const imgRaw = (typeof f.image === 'string') ? f.image.trim() : '';
+                const isAbsolute = /^[a-z][a-z0-9+.-]*:/i.test(imgRaw) || imgRaw.startsWith('/');
+                const imgUrl = resolveHttpUrl((imageBase && !isAbsolute) ? imageBase + imgRaw : imgRaw, jsonUrl);
+                if (!imgUrl) return;
+
+                seen.add(id);
+
+                const ord = (typeof f.order === 'number' && isFinite(f.order)) ? f.order
+                          : (typeof f.order === 'string' && f.order.trim() !== '' && isFinite(Number(f.order))) ? Number(f.order)
+                          : Infinity;
+                const powerIds = (Array.isArray(f.powerId) ? f.powerId : (f.powerId != null && f.powerId !== '' ? [f.powerId] : []))
+                    .filter(x => typeof x === 'string' || typeof x === 'number').map(String);
+
+                out.push({
+                    id: id,
+                    name: f.name,
+                    image: imgUrl,
+                    rarity: f.rarity,
+                    description: f.description,
+                    code: (typeof f.code === 'string' && f.code.trim()) ? f.code.trim() : id,
+                    order: ord,
+                    powerIds: powerIds,
+                    isAcesFlag: Boolean(f.aces === true || f.section === 'aces'),
+                    idx: idx
+                });
+            });
+            out.sort((a, b) => (a.order - b.order) || (a.idx - b.idx));
+            return out;
+        }
+
+        function computeNewPowerFrames() {
+            const cur = window.latestItem && window.latestItem.Id != null ? String(window.latestItem.Id) : null;
+            return fState.list.filter(f => {
+                if (f.isAcesFlag && !f.powerIds.length) return false;
+                return !f.powerIds.length || f.powerIds.includes('*') || (cur !== null && f.powerIds.includes(cur));
+            });
+        }
+
+        function renderFramesIntoGrid(items, gridId) {
+            const grid = $(gridId);
+            if (!grid) return;
+            grid.innerHTML = '';
+            items.forEach(f => {
+                const before = grid.children.length;
+                const displayName = loc(f.name) || f.label || f.id;
+                createImageCard(displayName, f.image, f.code, grid);
+                const card = grid.lastElementChild;
+                if (!card || grid.children.length === before) return;
+                const desc = loc(f.description);
+                if (desc) card.title = desc;
+                const rar = loc(f.rarity);
+                const box = card.querySelector('.sprite-container');
+                if (rar && box) {
+                    const b = document.createElement('span');
+                    b.className = 'xf-badge';
+                    b.textContent = rar;
+                    box.appendChild(b);
+                }
+            });
+            if (typeof window.updateTranslations === 'function') window.updateTranslations();
+        }
+
+        function refreshNewPowerFramesUI() {
+            fState.npVisible = computeNewPowerFrames();
+            if (window.currentMode !== 'newpower') return;
+            const has = fState.npVisible.length > 0;
+            const btn = $('top-btn-frames');
+            if (btn) btn.classList.toggle('xf-hidden', !has);
+            if (!has && window.currentRightView === 'frames') {
+                window.switchRightView('smilies');
+                return;
+            }
+            fState.npRenderedLang = null;
+            if (has && window.currentRightView === 'frames') {
+                renderFramesIntoGrid(fState.npVisible, 'frames-grid');
+                fState.npRenderedLang = currentLang;
+                updatePaginationUI();
+            }
+        }
+
+        async function loadFramesJson() {
+            if (fState.ctrl) fState.ctrl.abort();
+            const ctrl = new AbortController();
+            fState.ctrl = ctrl;
+            const token = ++fState.token;
+            try {
+                const url = new URL(FRAMES_URL, document.baseURI).href;
+                const res = await fetch(url, { cache: 'no-cache', signal: ctrl.signal });
+                if (!res.ok) throw new Error('HTTP ' + res.status);
+                const json = await res.json();
+                if (token !== fState.token) return;
+                fState.list = parseNewPowerFrames(json, url);
+            } catch (e) {
+                if (e && e.name === 'AbortError') return;
+                if (token !== fState.token) return;
+                fState.list = [];
+            }
+            fState.loaded = true;
+            refreshNewPowerFramesUI();
+        }
+
+        // --- GESTOR INDEPENDIENTE DE ACES FRAMES (aces-frames.json) ---
+        function buildNoCacheUrl(rawUrl) {
+            const u = new URL(rawUrl, document.baseURI);
+            u.searchParams.set('_cb', String(Date.now()));
+            return u.href;
+        }
+
+        function parseAcesFramesJson(json, sourceUrl) {
+            if (!json || typeof json !== 'object' || Array.isArray(json) || !Array.isArray(json.frames)) {
+                throw new Error('aces-frames.json inválido: se esperaba un objeto con un array "frames".');
+            }
+
+            const version = (typeof json.version === 'number' || typeof json.version === 'string') ? json.version : 1;
+            const seenNames = new Set();
+            const validFrames = [];
+
+            json.frames.forEach((raw, idx) => {
+                try {
+                    if (!raw || typeof raw !== 'object' || Array.isArray(raw)) {
+                        console.warn('[ACES Frames] Registro #' + idx + ' ignorado (no es un objeto válido).');
+                        return;
+                    }
+
+                    // Mostrar únicamente los frames con enabled: true
+                    if (raw.enabled !== true) return;
+
+                    // Validar identificador único "name"
+                    const nameId = (typeof raw.name === 'string' || typeof raw.name === 'number')
+                        ? String(raw.name).trim()
+                        : '';
+                    if (!nameId) {
+                        console.warn('[ACES Frames] Registro #' + idx + ' ignorado (falta el campo "name").');
+                        return;
+                    }
+
+                    const normKey = nameId.toLowerCase();
+                    if (seenNames.has(normKey)) {
+                        console.warn('[ACES Frames] Duplicado ignorado para name "' + nameId + '".');
+                        return;
+                    }
+
+                    // Validar etiqueta visual "label"
+                    const labelVal = loc(raw.label).trim();
+                    if (!labelVal) {
+                        console.warn('[ACES Frames] Frame "' + nameId + '" ignorado (falta el campo "label").');
+                        return;
+                    }
+
+                    // Validar URL directa de imagen
+                    const imgRaw = typeof raw.image === 'string' ? raw.image.trim() : '';
+                    const imgUrl = resolveHttpUrl(imgRaw, sourceUrl);
+                    if (!imgUrl) {
+                        console.warn('[ACES Frames] Frame "' + nameId + '" ignorado (URL de imagen inválida).');
+                        return;
+                    }
+
+                    // Validar orden numérico (menor a mayor)
+                    const orderNum = (typeof raw.order === 'number' && isFinite(raw.order))
+                        ? raw.order
+                        : (typeof raw.order === 'string' && raw.order.trim() !== '' && isFinite(Number(raw.order)))
+                            ? Number(raw.order)
+                            : Infinity;
+
+                    seenNames.add(normKey);
+                    validFrames.push({
+                        id: nameId,
+                        name: raw.label,
+                        label: labelVal,
+                        code: nameId,
+                        image: imgUrl,
+                        order: orderNum,
+                        idx: idx
+                    });
+                } catch (itemErr) {
+                    console.warn('[ACES Frames] Error procesando registro #' + idx + ':', itemErr);
+                }
+            });
+
+            validFrames.sort((a, b) => (a.order - b.order) || (a.idx - b.idx));
+            return { version: version, frames: validFrames };
+        }
+
+        function computeAcesFramesSignature(parsed) {
+            return String(parsed.version) + '|' + parsed.frames
+                .map(f => f.code + '\u001f' + loc(f.name) + '\u001f' + f.image + '\u001f' + f.order)
+                .join('\u001e');
+        }
+
+        function saveAcesFramesCache(parsed) {
+            try {
+                const payload = {
+                    version: parsed.version,
+                    savedAt: Date.now(),
+                    frames: parsed.frames.map(f => ({
+                        name: f.code,
+                        label: f.name,
+                        image: f.image,
+                        order: isFinite(f.order) ? f.order : 999999,
+                        enabled: true
+                    }))
+                };
+                localStorage.setItem(ACES_FRAMES_STORAGE_KEY, JSON.stringify(payload));
+            } catch (e) {}
+        }
+
+        function readAcesFramesCache() {
+            try {
+                const raw = localStorage.getItem(ACES_FRAMES_STORAGE_KEY);
+                if (!raw) return null;
+                const json = JSON.parse(raw);
+                return parseAcesFramesJson(json, document.baseURI);
+            } catch (e) {
+                return null;
+            }
+        }
+
+        async function fetchAcesFramesFromUrl(rawUrl, parentSignal) {
+            const localCtrl = new AbortController();
+            const onParentAbort = () => localCtrl.abort();
+            if (parentSignal) {
+                if (parentSignal.aborted) { localCtrl.abort(); }
+                else { parentSignal.addEventListener('abort', onParentAbort, { once: true }); }
+            }
+            const timer = setTimeout(() => localCtrl.abort(), ACES_FRAMES_TIMEOUT_MS);
+            try {
+                const noCacheUrl = buildNoCacheUrl(rawUrl);
+                const res = await fetch(noCacheUrl, {
+                    method: 'GET',
+                    cache: 'no-store',
+                    signal: localCtrl.signal
+                });
+                if (!res.ok) throw new Error('HTTP ' + res.status);
+                const json = await res.json();
+                return parseAcesFramesJson(json, noCacheUrl);
+            } finally {
+                clearTimeout(timer);
+                if (parentSignal) parentSignal.removeEventListener('abort', onParentAbort);
+            }
+        }
+
+        async function loadAcesFramesJson(force, silent) {
+            if (afState.inFlight && !force) return;
+            if (!force && afState.ok && afState.loaded && (Date.now() - afState.lastFetched) < ACES_FRAMES_CACHE_MS) {
+                return;
+            }
+            if (afState.ctrl) afState.ctrl.abort();
+            const ctrl = new AbortController();
+            afState.ctrl = ctrl;
+            afState.inFlight = true;
+            const token = ++afState.token;
+
+            const isPlaceholderUrl = /TU_USUARIO|TU_REPOSITORIO/.test(ACES_FRAMES_JSON_URL);
+            const candidates = [];
+            if (!isPlaceholderUrl) candidates.push(ACES_FRAMES_JSON_URL);
+            if (ACES_FRAMES_LOCAL_FALLBACK_URL && !candidates.includes(ACES_FRAMES_LOCAL_FALLBACK_URL)) {
+                candidates.push(ACES_FRAMES_LOCAL_FALLBACK_URL);
+            }
+            if (isPlaceholderUrl && !silent) {
+                console.info('[ACES Frames] Sustituye ACES_FRAMES_JSON_URL por tu URL Raw de GitHub. Intentando carga desde aces-frames.json local.');
+            }
+
+            let parsed = null;
+            let lastErr = null;
+            for (let i = 0; i < candidates.length; i++) {
+                try {
+                    parsed = await fetchAcesFramesFromUrl(candidates[i], ctrl.signal);
+                    break;
+                } catch (err) {
+                    if (ctrl.signal.aborted && token !== afState.token) return;
+                    lastErr = err;
+                }
+            }
+
+            if (token !== afState.token) return;
+            afState.inFlight = false;
+            afState.ctrl = null;
+            afState.loaded = true;
+
+            if (parsed) {
+                const nextSig = computeAcesFramesSignature(parsed);
+                afState.ok = true;
+                afState.lastFetched = Date.now();
+                afState.version = parsed.version;
+                saveAcesFramesCache(parsed);
+
+                if (nextSig !== afState.signature || fState.acesVisible !== afState.list) {
+                    afState.list = parsed.frames;
+                    afState.signature = nextSig;
+                    fState.acesVisible = afState.list;
+                    fState.acesRenderedLang = null;
+                    applyAcesFramesAndSync();
+                }
+                return;
+            }
+
+            console.warn('[ACES Frames] No se pudo cargar aces-frames.json:', lastErr && lastErr.message ? lastErr.message : lastErr);
+
+            // Conservar últimos datos válidos en memoria; si no existen, intentar respaldo en localStorage
+            if (afState.list.length > 0) return;
+
+            const cached = readAcesFramesCache();
+            if (cached && cached.frames.length > 0) {
+                afState.list = cached.frames;
+                afState.version = cached.version;
+                afState.signature = computeAcesFramesSignature(cached);
+                fState.acesVisible = afState.list;
+                fState.acesRenderedLang = null;
+                applyAcesFramesAndSync();
+            } else {
+                afState.ok = false;
+                fState.acesVisible = [];
+                applyAcesFramesAndSync();
+            }
+        }
+
+        function computeAcesFrames() {
+            // Única fuente de verdad para los frames de ACES: aces-frames.json
+            return afState.list;
+        }
+
+        // =============================================================
+        // 2) ACES DINÁMICO (api.xatblog.net/latest)
+        // =============================================================
+        const aState = {
+            ctrl: null,
+            token: 0,
+            ok: false,
+            inFlight: false,
+            last: 0,
+            data: null,
+            searchData: [],
+            refreshTimer: null,
+            hasFrames: false,
+            hasSmilies: false,
+            hasPawns: false
+        };
+
+        function el(tag, cls, text) {
+            const n = document.createElement(tag);
+            if (cls) n.className = cls;
+            if (text != null) n.textContent = text;
+            return n;
+        }
+
+        function i18nSpan(key, cls) {
+            const s = el('span', cls, tr(key));
+            s.setAttribute('data-i18n', key);
+            return s;
+        }
+
+        function isFalseLike(val) {
+            if (val === false || val === true) return true;
+            if (typeof val === 'string') {
+                const s = val.trim().toLowerCase();
+                return s === 'false' || s === 'true' || s === 'null' || s === 'undefined' || s === '';
+            }
+            return val === null || val === undefined;
+        }
+
+        function extractScalar(obj, keys) {
+            if (!obj || typeof obj !== 'object') return '';
+            for (let i = 0; i < keys.length; i++) {
+                const v = obj[keys[i]];
+                if (typeof v === 'number' && isFinite(v)) return String(v);
+                if (typeof v === 'string' && !isFalseLike(v)) return v.trim();
+            }
+            return '';
+        }
+
+        function extractDescription(power) {
+            if (!power || typeof power !== 'object') return '';
+            const d = power.description || power.descriptions || power.Descriptions || power.desc;
+            if (typeof d === 'string' && !isFalseLike(d)) return d.trim();
+            if (d && typeof d === 'object') {
+                const shortDesc = extractScalar(d, ['short', 'shortDescription', 'short_description', 'en', 'es']);
+                const longDesc = extractScalar(d, ['long', 'longDescription', 'long_description', 'full']);
+                return shortDesc || longDesc || '';
+            }
+            return extractScalar(power, ['shortDescription', 'longDescription', 'summary']);
+        }
+
+        function extractStorePrice(power) {
+            if (!power || typeof power !== 'object') return '';
+            let raw = '';
+            const prices = power.prices || power.Prices || power.price || power.Price;
+            if (typeof prices === 'number' && isFinite(prices) && prices >= 0) {
+                raw = String(prices);
+            } else if (typeof prices === 'string' && !isFalseLike(prices)) {
+                raw = prices.trim();
+            } else if (prices && typeof prices === 'object') {
+                const s = prices.store ?? prices.storePrice ?? prices.store_price ?? prices.xats ?? prices.cost;
+                if (typeof s === 'number' && isFinite(s)) raw = String(s);
+                else if (typeof s === 'string' && !isFalseLike(s)) raw = s.trim();
+            }
+            if (!raw) {
+                const direct = power.storePrice ?? power.store_price ?? power.cost;
+                if (typeof direct === 'number' && isFinite(direct)) raw = String(direct);
+                else if (typeof direct === 'string' && !isFalseLike(direct)) raw = direct.trim();
+            }
+            if (!raw) return '';
+            if (/^\d+(\.\d+)?$/.test(raw)) return raw + ' xats';
+            return raw;
+        }
+
+        function extractFairTrade(power) {
+            if (!power || typeof power !== 'object') return '';
+            const prices = (power.prices && typeof power.prices === 'object') ? power.prices
+                         : (power.Prices && typeof power.Prices === 'object') ? power.Prices
+                         : {};
+            const ft = prices.fairtrade || prices.fairTrade || prices.ft || power.fairtrade || power.fairTrade;
+
+            if (typeof ft === 'string' && !isFalseLike(ft)) return ft.trim();
+            if (typeof ft === 'number' && isFinite(ft)) return ft + ' xats';
+
+            const src = (ft && typeof ft === 'object') ? ft : prices;
+            const minX = src.min_xats ?? src.minXats ?? src.min ?? power.min_xats ?? power.minXats;
+            const maxX = src.max_xats ?? src.maxXats ?? src.max ?? power.max_xats ?? power.maxXats;
+            const minD = src.min_days ?? src.minDays ?? power.min_days ?? power.minDays;
+            const maxD = src.max_days ?? src.maxDays ?? power.max_days ?? power.maxDays;
+
+            const hasNum = (v) => (typeof v === 'number' && isFinite(v)) || (typeof v === 'string' && v.trim() !== '' && isFinite(Number(v)));
+
+            if (hasNum(minX) || hasNum(maxX)) {
+                const a = hasNum(minX) ? Number(minX) : 0;
+                const b = hasNum(maxX) ? Number(maxX) : a;
+                return (a === b ? String(a) : (a + ' - ' + b)) + ' xats';
+            }
+            if (hasNum(minD) || hasNum(maxD)) {
+                const a = hasNum(minD) ? Number(minD) : 0;
+                const b = hasNum(maxD) ? Number(maxD) : a;
+                return (a === b ? String(a) : (a + ' - ' + b)) + ' days';
+            }
+            return '';
+        }
+
+        function extractReleased(power) {
+            if (!power || typeof power !== 'object') return '';
+            const text = extractScalar(power, ['released', 'release', 'releaseDate', 'release_date', 'date']);
+            if (text) return text;
+            const ts = power.released_int ?? power.release_int ?? power.timestamp;
+            if (typeof ts === 'number' && isFinite(ts) && ts > 0) {
+                const ms = ts < 1e12 ? ts * 1000 : ts;
+                const d = new Date(ms);
+                if (!isNaN(d.getTime())) {
+                    const dd = String(d.getDate()).padStart(2, '0');
+                    const mm = String(d.getMonth() + 1).padStart(2, '0');
+                    return dd + '/' + mm + '/' + d.getFullYear();
+                }
+            }
+            return '';
+        }
+
+        function extractSmiliesList(power) {
+            const raw = power.smilies ?? power.smileys ?? power.Smileys ?? power.Smilies;
+            const out = [];
+            const seen = new Set();
+            const addName = (n) => {
+                if (typeof n !== 'string') return;
+                const clean = n.trim().replace(/^\(|\)$/g, '');
+                if (!clean || isFalseLike(clean)) return;
+                const k = clean.toLowerCase();
+                if (seen.has(k)) return;
+                seen.add(k);
+                out.push({
+                    name: clean,
+                    code: '(' + clean + ')',
+                    imgUrl: 'https://s0.xat.com/web_gear/chat/GetStrip8.php?c=a_(' + encodeURIComponent(clean) + ')_80'
+                });
+            };
+
+            if (Array.isArray(raw)) {
+                raw.forEach(item => {
+                    if (typeof item === 'string') addName(item);
+                    else if (item && typeof item === 'object') addName(item.name || item.code || item.smiley);
+                });
+            } else if (typeof raw === 'string' && !isFalseLike(raw)) {
+                raw.split(/[,\s]+/).forEach(addName);
+            } else if (raw && typeof raw === 'object') {
+                Object.values(raw).forEach(v => {
+                    if (typeof v === 'string') addName(v);
+                    else if (v && typeof v === 'object') addName(v.name || v.code);
+                });
+            }
+            return out;
+        }
+
+        function extractPawnsList(power, fallbackSmiley) {
+            const raw = power.pawns ?? power.Pawns ?? power.hats ?? power.Hats;
+            const out = [];
+            const seen = new Set();
+
+            const pushPawn = (name, code, explicitImg) => {
+                const cleanCode = String(code || '').trim().replace(/^\(hat#|\)$/gi, '');
+                const cleanName = String(name || '').trim();
+                if (!cleanCode && !cleanName) return;
+                const finalCode = cleanCode ? '(hat#' + cleanCode + ')' : cleanName;
+                const key = finalCode.toLowerCase();
+                if (seen.has(key)) return;
+                seen.add(key);
+
+                const spriteName = cleanName || fallbackSmiley || cleanCode;
+                const imgUrl = (typeof explicitImg === 'string' && /^https?:\/\//i.test(explicitImg))
+                    ? explicitImg
+                    : 'https://s0.xat.com/web_gear/chat/GetStrip8.php?c=a_(' + encodeURIComponent(spriteName) + ')_80';
+
+                out.push({
+                    name: cleanName || finalCode,
+                    code: finalCode,
+                    imgUrl: imgUrl
+                });
+            };
+
+            if (Array.isArray(raw)) {
+                raw.forEach(item => {
+                    if (!item) return;
+                    if (typeof item === 'string') {
+                        pushPawn(item, item);
+                    } else if (typeof item === 'object') {
+                        const code = item.code ?? item.hat ?? item.hatCode ?? item.id ?? '';
+                        const name = item.name ?? item.pawn ?? item.smiley ?? item.sprite ?? '';
+                        const img = item.image ?? item.img ?? item.url ?? '';
+                        pushPawn(name, code, img);
+                    }
+                });
+            } else if (raw && typeof raw === 'object') {
+                Object.entries(raw).forEach(([k, v]) => {
+                    if (v && typeof v === 'object') {
+                        const code = v.code ?? v.hat ?? v.id ?? k;
+                        const name = v.name ?? v.pawn ?? v.smiley ?? k;
+                        const img = v.image ?? v.img ?? v.url ?? '';
+                        pushPawn(name, code, img);
+                    } else if (typeof v === 'string') {
+                        // Detectar si la clave es el sprite (p1...) o el código hat (hsm)
+                        if (/^p\d/i.test(k) && !/^p\d/i.test(v)) {
+                            pushPawn(k, v);
+                        } else {
+                            pushPawn(v, k);
+                        }
+                    }
+                });
+            }
+            return out;
+        }
+
+        function collectInformativeStrings(obj, out, depth) {
+            if (!obj || depth > 3) return;
+            if (typeof obj === 'string') {
+                if (obj.trim()) out.push(obj.trim());
+                return;
+            }
+            if (Array.isArray(obj)) {
+                obj.forEach(item => collectInformativeStrings(item, out, depth + 1));
+                return;
+            }
+            if (typeof obj === 'object') {
+                Object.keys(obj).forEach(k => {
+                    const v = obj[k];
+                    // Claves booleanas/truthy con la palabra "aces" (ej. { aces: true } en categories/flags)
+                    if (ACES_KEYWORD_RE.test(k) && v && v !== 'false' && v !== '0') {
+                        out.push('ACES');
+                    }
+                    if (typeof v === 'string') {
+                        if (v.trim()) out.push(v.trim());
+                    } else if (v && typeof v === 'object') {
+                        collectInformativeStrings(v, out, depth + 1);
+                    }
+                });
+            }
+        }
+
+        function scoreAcesCandidate(power) {
+            if (!power || typeof power !== 'object') return -1;
+            const texts = [];
+            const fields = [
+                power.name, power.Name, power.title,
+                power.description, power.descriptions, power.Descriptions, power.desc,
+                power.categories, power.category, power.tags, power.flags,
+                power.type, power.store, power.storeStatus, power.store_status,
+                power.url, power.link, power.meta, power.attributes, power.aces
+            ];
+            fields.forEach(f => collectInformativeStrings(f, texts, 0));
+
+            let score = 0;
+            const joined = texts.join(' ');
+            if (power.aces === true || power.is_aces === true || power.isAces === true) {
+                score += 15;
+            }
+            if (ACES_KEYWORD_RE.test(joined)) {
+                score += 10;
+            }
+            if (ACES_FRAMES_HINT_RE.test(joined) || Array.isArray(power.frames) || Array.isArray(power.avframes)) {
+                score += 6;
+            }
+
+            // Desempate respecto al power principal de NewPower
+            const npId = window.latestItem && window.latestItem.Id != null ? String(window.latestItem.Id) : null;
+            const pId = extractScalar(power, ['id', 'Id', 'power_id', 'powerId']);
+            if (npId && pId && pId !== npId) {
+                score += 3;
+            }
+            return score;
+        }
+
+        function extractPowersPool(json) {
+            const pool = [];
+            const pushFrom = (node) => {
+                if (!node) return;
+                if (Array.isArray(node)) {
+                    node.forEach(item => { if (item && typeof item === 'object') pool.push(item); });
+                } else if (typeof node === 'object') {
+                    // Detectar si es un mapa { "759": {...}, "761": {...} } o un objeto power único
+                    const vals = Object.values(node);
+                    const looksLikeMap = vals.length > 0 && vals.every(v => v && typeof v === 'object' && !Array.isArray(v) && ('name' in v || 'Name' in v || 'id' in v || 'Id' in v));
+                    if (looksLikeMap) {
+                        vals.forEach(v => pool.push(v));
+                    } else if ('name' in node || 'Name' in node || 'id' in node || 'Id' in node) {
+                        pool.push(node);
+                    }
+                }
+            };
+
+            if (!json || typeof json !== 'object') return pool;
+            if (json.aces && typeof json.aces === 'object') pushFrom(json.aces);
+            if (json.powers) pushFrom(json.powers);
+            if (json.data && typeof json.data === 'object') {
+                if (json.data.aces) pushFrom(json.data.aces);
+                if (json.data.powers) pushFrom(json.data.powers);
+                if (json.data.latest) pushFrom(json.data.latest);
+            }
+            if (json.latest && typeof json.latest === 'object') pushFrom(json.latest);
+            if (pool.length === 0) pushFrom(json);
+            return pool;
+        }
+
+        function selectAcesPower(json) {
+            if (!json || typeof json !== 'object') throw new Error('Respuesta ACES inválida');
+            if (typeof json.code === 'number' && json.code !== 200) throw new Error('Error API code ' + json.code);
+            if (json.success === false) throw new Error('La API reportó error');
+
+            const pool = extractPowersPool(json);
+            if (pool.length === 0) return null;
+
+            const ranked = pool.map((p, idx) => {
+                const rawId = Number(extractScalar(p, ['id', 'Id', 'power_id', 'powerId']));
+                return {
+                    power: p,
+                    score: scoreAcesCandidate(p),
+                    numId: isFinite(rawId) ? rawId : -1,
+                    idx: idx
+                };
+            });
+
+            // Ordenar por mayor puntuación ACES, luego mayor ID numérico, luego posición más reciente
+            ranked.sort((a, b) => (b.score - a.score) || (b.numId - a.numId) || (b.idx - a.idx));
+
+            const best = ranked[0];
+            if (!best) return null;
+            // Si el mejor candidato tiene señal ACES/frames (score >= 6) o difiere de NewPower (score >= 3), usarlo;
+            // si no, devolver el power más reciente disponible sin quedar vacío.
+            return best.power;
+        }
+
+        function normalizeAcesPower(power) {
+            if (!power || typeof power !== 'object') return null;
+            const id = extractScalar(power, ['id', 'Id', 'power_id', 'powerId']);
+            const name = extractScalar(power, ['name', 'Name', 'title', 'power', 'powerName']);
+            const desc = extractDescription(power);
+            const storeStatus = extractScalar(power, ['storeStatus', 'store_status', 'StoreStatus']);
+            const price = extractStorePrice(power);
+            const fairTrade = extractFairTrade(power);
+            const released = extractReleased(power);
+            const rawStatus = extractScalar(power, ['status', 'Status']);
+            // Nunca mostrar FALSE / TRUE / valores vacíos en el badge de estado
+            const status = (!isFalseLike(rawStatus) && !/^(0|1|n\/a)$/i.test(rawStatus)) ? rawStatus : '';
+
+            const smilies = extractSmiliesList(power);
+            const firstSmiley = smilies.length > 0 ? smilies[0].name : '';
+            const pawns = extractPawnsList(power, firstSmiley);
+
+            // Imagen principal dinámica de xat: https://gs.xat.com/a_(nombredeaces)_80
+            const spriteBaseName = name || firstSmiley;
+            const dynamicImg = spriteBaseName
+                ? 'https://gs.xat.com/a_(' + encodeURIComponent(spriteBaseName.toLowerCase()) + ')_80'
+                : '';
+            const smileyFallbackImg = firstSmiley
+                ? 'https://s0.xat.com/web_gear/chat/GetStrip8.php?c=a_(' + encodeURIComponent(firstSmiley) + ')_80'
+                : '';
+
+            return {
+                id: id,
+                name: name,
+                desc: desc,
+                storeStatus: storeStatus,
+                price: price,
+                fairTrade: fairTrade,
+                released: released,
+                status: status,
+                dynamicImg: dynamicImg,
+                smileyFallbackImg: smileyFallbackImg,
+                smilies: smilies,
+                pawns: pawns
+            };
+        }
+
+        function setAcesLeftState(mode, msgKey, withRetry) {
+            const stateBox = $('aces-details-state');
+            const tableWrap = $('aces-details-table-wrap');
+            if (!stateBox || !tableWrap) return;
+
+            if (mode === 'table') {
+                stateBox.classList.add('hidden');
+                tableWrap.classList.remove('hidden');
+                return;
+            }
+
+            tableWrap.classList.add('hidden');
+            stateBox.classList.remove('hidden');
+            const frag = document.createDocumentFragment();
+
+            if (mode === 'loading') {
+                frag.appendChild(el('div', 'w-10 h-10 mx-auto mb-4 border-4 border-blue-500/30 border-t-blue-500 rounded-full animate-spin'));
+                const p = el('p', 'text-blue-400 text-sm font-semibold uppercase tracking-widest');
+                p.appendChild(i18nSpan('aces_loading'));
+                frag.appendChild(p);
+            } else {
+                const p = el('p', (withRetry ? 'text-red-300/80' : 'text-slate-400 italic') + ' text-sm font-medium mb-5');
+                p.appendChild(i18nSpan(msgKey || 'aces_empty'));
+                frag.appendChild(p);
+                if (withRetry) {
+                    const b = el('button', 'xf-retry');
+                    b.type = 'button';
+                    b.setAttribute('data-i18n', 'aces_retry');
+                    b.textContent = tr('aces_retry');
+                    b.onclick = function (e) {
+                        e.stopPropagation();
+                        loadAces(true, false);
+                    };
+                    frag.appendChild(b);
+                }
+            }
+            stateBox.replaceChildren(frag);
+        }
+
+        function setRowText(rowId, cellId, value) {
+            const row = $(rowId);
+            const cell = $(cellId);
+            if (!row || !cell) return;
+            if (value !== '' && !isFalseLike(value)) {
+                cell.textContent = value;
+                row.classList.remove('hidden');
+            } else {
+                cell.textContent = '';
+                row.classList.add('hidden');
+            }
+        }
+
+        function renderAcesLeftPanel(data) {
+            const badge = $('aces-status-badge');
+            if (!data) {
+                if (badge) badge.innerHTML = '';
+                setAcesLeftState('message', 'aces_empty', false);
+                return;
+            }
+
+            setAcesLeftState('table');
+
+            // Badge de estado (sin FALSE nunca)
+            if (badge) {
+                if (data.status) {
+                    badge.innerHTML = '';
+                    const sp = el('span', 'bg-blue-500/20 text-blue-400 py-1.5 px-4 rounded-full text-xs font-bold tracking-widest uppercase border border-blue-500/30 shadow-sm', data.status);
+                    badge.appendChild(sp);
+                } else {
+                    badge.innerHTML = '';
+                }
+            }
+
+            // Imagen principal dinámica (https://gs.xat.com/a_(nombredeaces)_80) con fallback a smiley y aces.svg
+            const imgEl = $('aces-img');
+            if (imgEl) {
+                imgEl.onerror = null;
+                imgEl.className = 'sprite-image';
+                imgEl.alt = data.name || 'Nuevo ACES';
+
+                const fallbacks = [];
+                if (data.dynamicImg) fallbacks.push({ url: data.dynamicImg, isSvg: false });
+                if (data.smileyFallbackImg && data.smileyFallbackImg !== data.dynamicImg) {
+                    fallbacks.push({ url: data.smileyFallbackImg, isSvg: false });
+                }
+                fallbacks.push({ url: ACES_SVG_URL, isSvg: true });
+
+                let idx = 0;
+                const tryNext = () => {
+                    if (idx >= fallbacks.length) {
+                        imgEl.style.display = 'none';
+                        return;
+                    }
+                    const current = fallbacks[idx++];
+                    imgEl.className = current.isSvg
+                        ? 'sprite-image !static !w-full !h-full !object-contain p-1.5'
+                        : 'sprite-image';
+                    imgEl.style.display = 'block';
+                    imgEl.src = current.url;
+                };
+                imgEl.onerror = tryNext;
+                tryNext();
+            }
+
+            setRowText('aces-row-id', 'aces-id', data.id);
+            setRowText('aces-row-name', 'aces-name', data.name);
+            setRowText('aces-row-desc', 'aces-desc', data.desc);
+            setRowText('aces-row-store', 'aces-store', data.storeStatus);
+            setRowText('aces-row-price', 'aces-price', data.price);
+            setRowText('aces-row-fairtrade', 'aces-fairtrade', data.fairTrade);
+            setRowText('aces-row-released', 'aces-released', data.released);
+        }
+
+        function renderAcesRightPanels(data, framesList) {
+            const frames = Array.isArray(framesList) ? framesList : [];
+            const smilies = (data && Array.isArray(data.smilies)) ? data.smilies : [];
+            const pawns = (data && Array.isArray(data.pawns)) ? data.pawns : [];
+
+            const search = [];
+
+            // 1. Frames (desde aces-frames.json)
+            renderFramesIntoGrid(frames, 'aces-frames-grid');
+            fState.acesRenderedLang = currentLang;
+            frames.forEach(f => {
+                search.push({ type: 'Frame', name: loc(f.name) || f.label || f.id, code: f.code, imgUrl: f.image });
+            });
+
+            // 2. Smilies
+            const sGrid = $('aces-smileys-grid');
+            if (sGrid) {
+                sGrid.innerHTML = '';
+                smilies.forEach(s => {
+                    createImageCard(s.name, s.imgUrl, s.code, sGrid);
+                    search.push({ type: 'Smiley', name: s.name, code: s.code, imgUrl: s.imgUrl });
+                });
+            }
+
+            // 3. Pawns
+            const pGrid = $('aces-pawns-grid');
+            if (pGrid) {
+                pGrid.innerHTML = '';
+                const powerLabel = (data && data.name) ? data.name : 'ACES';
+                pawns.forEach(p => {
+                    createImageCard(powerLabel, p.imgUrl, p.code, pGrid);
+                    search.push({ type: 'Pawn', name: p.name, code: p.code, imgUrl: p.imgUrl });
+                });
+            }
+
+            aState.hasFrames = frames.length > 0;
+            aState.hasSmilies = smilies.length > 0;
+            aState.hasPawns = pawns.length > 0;
+            aState.searchData = search;
+        }
+
+        function syncAcesHeaderTabsAndView() {
+            if (window.currentMode !== 'aces') return;
+
+            const btnF = $('top-btn-frames');
+            const btnS = $('top-btn-smilies');
+            const btnP = $('top-btn-pawns');
+
+            if (btnF) btnF.classList.toggle('xf-hidden', !aState.hasFrames);
+            if (btnS) btnS.classList.toggle('xf-hidden', !aState.hasSmilies);
+            if (btnP) btnP.classList.toggle('xf-hidden', !aState.hasPawns);
+
+            const available = [];
+            if (aState.hasFrames) available.push('frames');
+            if (aState.hasSmilies) available.push('smilies');
+            if (aState.hasPawns) available.push('pawns');
+
+            if (available.length === 0) {
+                hideAllRightSections();
+                deactivateRightTabButtons();
+                const pi = $('page-indicator');
+                if (pi) pi.textContent = '1/1';
+                return;
+            }
+
+            const targetView = available.includes(window.currentRightView) ? window.currentRightView : available[0];
+            window.switchRightView(targetView);
+        }
+
+        function applyAcesFramesAndSync() {
+            fState.acesVisible = computeAcesFrames();
+            if (aState.data) {
+                renderAcesLeftPanel(aState.data);
+            }
+            renderAcesRightPanels(aState.data, fState.acesVisible);
+
+            if (window.currentMode === 'aces') {
+                const cw = $('content');
+                if (cw) cw.classList.remove('hidden');
+                window.apiSearchData = aState.searchData;
+                syncAcesHeaderTabsAndView();
+            }
+        }
+
+        async function loadAces(force, silent) {
+            if (aState.inFlight && !force) return;
+            if (!force && aState.ok && aState.data && (Date.now() - aState.last) < ACES_CACHE_MS) {
+                return;
+            }
+            if (aState.ctrl) aState.ctrl.abort();
+            const ctrl = new AbortController();
+            aState.ctrl = ctrl;
+            aState.inFlight = true;
+            const token = ++aState.token;
+            let timedOut = false;
+            const timer = setTimeout(function () {
+                timedOut = true;
+                ctrl.abort();
+            }, ACES_TIMEOUT_MS);
+
+            if (!silent && !aState.data) {
+                setAcesLeftState('loading');
+            }
+
+            try {
+                const res = await fetch(ACES_URL, {
+                    method: 'GET',
+                    headers: { 'accept': '*/*' },
+                    signal: ctrl.signal
+                });
+                if (!res.ok) throw new Error('Error HTTP ACES: ' + res.status);
+                const json = await res.json();
+                if (token !== aState.token) return;
+
+                const rawPower = selectAcesPower(json);
+                const normalized = normalizeAcesPower(rawPower);
+
+                aState.inFlight = false;
+                aState.ctrl = null;
+
+                if (!normalized) {
+                    if (!aState.data) {
+                        aState.ok = false;
+                        renderAcesLeftPanel(null);
+                        renderAcesRightPanels(null, computeAcesFrames());
+                        if (window.currentMode === 'aces') syncAcesHeaderTabsAndView();
+                    }
+                    return;
+                }
+
+                aState.data = normalized;
+                aState.ok = true;
+                aState.last = Date.now();
+                applyAcesFramesAndSync();
+            } catch (e) {
+                if (token !== aState.token) return;
+                aState.inFlight = false;
+                aState.ctrl = null;
+                if (e && e.name === 'AbortError' && !timedOut) return;
+
+                console.error('Error obteniendo ACES:', e);
+                // Conservar últimos datos válidos si ya existían
+                if (!aState.data) {
+                    aState.ok = false;
+                    setAcesLeftState('message', 'aces_error', true);
+                    renderAcesRightPanels(null, computeAcesFrames());
+                    if (window.currentMode === 'aces') syncAcesHeaderTabsAndView();
+                }
+            } finally {
+                clearTimeout(timer);
+            }
+        }
+
+        // Actualización automática periódica y eficiente (evita llamadas cuando la pestaña está oculta)
+        function startAcesAutoRefresh() {
+            if (aState.refreshTimer) clearInterval(aState.refreshTimer);
+            aState.refreshTimer = setInterval(function () {
+                if (document.visibilityState === 'visible') {
+                    loadAces(true, true);
+                    if (window.currentMode === 'aces') {
+                        loadAcesFramesJson(true, true);
+                    }
+                }
+            }, ACES_REFRESH_MS);
+
+            document.addEventListener('visibilitychange', function () {
+                if (document.visibilityState === 'visible' && (Date.now() - aState.last) >= ACES_REFRESH_MS) {
+                    loadAces(true, true);
+                    if (window.currentMode === 'aces') {
+                        loadAcesFramesJson(true, true);
+                    }
+                }
+            });
+        }
+
+        // =============================================================
+        // 3) CONTROL DE VISTAS Y NAVEGACIÓN (NewPower <-> ACES)
+        // =============================================================
+        const ALL_RIGHT_SECTIONS = [
+            'section-smilies',
+            'section-pawns',
+            'section-frames',
+            'section-aces-frames',
+            'section-aces-smilies',
+            'section-aces-pawns'
+        ];
+
+        function hideAllRightSections() {
+            ALL_RIGHT_SECTIONS.forEach(id => {
+                const s = $(id);
+                if (s) {
+                    s.classList.add('hidden');
+                    s.classList.remove('flex');
+                }
+            });
+        }
+
+        function setBaseTabState(btn, active) {
+            if (!btn) return;
+            if (active) {
+                btn.classList.remove('bg-transparent', 'border-transparent', 'text-slate-400', 'opacity-80', 'hover:bg-slate-800');
+                btn.classList.add('bg-blue-600', 'border-blue-500', 'text-white');
+            } else {
+                btn.classList.remove('bg-blue-600', 'border-blue-500', 'text-white');
+                btn.classList.add('bg-transparent', 'border-transparent', 'text-slate-400', 'opacity-80', 'hover:bg-slate-800');
+            }
+        }
+
+        function deactivateRightTabButtons() {
+            setBaseTabState($('top-btn-smilies'), false);
+            setBaseTabState($('top-btn-pawns'), false);
+            const btnF = $('top-btn-frames');
+            if (btnF) btnF.classList.remove('xf-on');
+        }
+
+        // Resolver grid activo según el modo (NewPower o ACES)
+        const baseGetActiveGridId = window.getActiveGridId;
+        window.getActiveGridId = function () {
+            if (window.currentMode === 'aces') {
+                const v = window.currentRightView;
+                if (v === 'frames') return aState.hasFrames ? 'aces-frames-grid' : null;
+                if (v === 'smilies') return aState.hasSmilies ? 'aces-smileys-grid' : null;
+                if (v === 'pawns') return aState.hasPawns ? 'aces-pawns-grid' : null;
+                return null;
+            }
+            return baseGetActiveGridId();
+        };
+
+        const baseSwitch = window.switchRightView;
+        window.switchRightView = function (view) {
+            // MODO ACES
+            if (window.currentMode === 'aces') {
+                window.currentRightView = view;
+                window.currentPage = 0;
+                hideAllRightSections();
+                deactivateRightTabButtons();
+
+                const secMap = {
+                    frames: 'section-aces-frames',
+                    smilies: 'section-aces-smilies',
+                    pawns: 'section-aces-pawns'
+                };
+                const sec = $(secMap[view]);
+                if (sec) {
+                    sec.classList.remove('hidden');
+                    sec.classList.add('flex');
+                }
+
+                if (view === 'frames') {
+                    const bf = $('top-btn-frames');
+                    if (bf) bf.classList.add('xf-on');
+                    if (fState.acesRenderedLang !== currentLang) {
+                        renderFramesIntoGrid(fState.acesVisible, 'aces-frames-grid');
+                        fState.acesRenderedLang = currentLang;
+                    }
+                    if ((Date.now() - afState.lastFetched) >= ACES_FRAMES_CACHE_MS) {
+                        loadAcesFramesJson(false, true);
+                    }
+                } else if (view === 'smilies') {
+                    setBaseTabState($('top-btn-smilies'), true);
+                } else if (view === 'pawns') {
+                    setBaseTabState($('top-btn-pawns'), true);
+                }
+
+                updatePaginationUI();
+                return;
+            }
+
+            // MODO NEWPOWER (comportamiento original intacto)
+            hideAllRightSections();
+            const btnF = $('top-btn-frames');
+            if (btnF) btnF.classList.remove('xf-on');
+
+            if (view === 'frames') {
+                if (!fState.npVisible.length) return window.switchRightView('smilies');
+                window.currentRightView = 'frames';
+                window.currentPage = 0;
+                deactivateRightTabButtons();
+                const secF = $('section-frames');
+                if (secF) {
+                    secF.classList.remove('hidden');
+                    secF.classList.add('flex');
+                }
+                if (btnF) btnF.classList.add('xf-on');
+                if (fState.npRenderedLang !== currentLang) {
+                    renderFramesIntoGrid(fState.npVisible, 'frames-grid');
+                    fState.npRenderedLang = currentLang;
+                }
+                updatePaginationUI();
+                return;
+            }
+
+            return baseSwitch(view);
+        };
+
+        window.exitAcesMode = function () {
+            if (window.currentMode !== 'aces') return;
+
+            // Cancelar cualquier solicitud pendiente de ACES y liberar bandera inFlight sin dejar eventos activos
+            aState.token++;
+            aState.inFlight = false;
+            if (aState.ctrl) {
+                aState.ctrl.abort();
+                aState.ctrl = null;
+            }
+            afState.token++;
+            afState.inFlight = false;
+            if (afState.ctrl) {
+                afState.ctrl.abort();
+                afState.ctrl = null;
+            }
+
+            window.currentMode = 'newpower';
+            document.documentElement.removeAttribute('data-mode');
+
+            const btnAces = $('top-btn-aces');
+            const btnBack = $('top-btn-aces-back');
+            if (btnAces) {
+                btnAces.classList.remove('xf-on');
+                btnAces.setAttribute('aria-pressed', 'false');
+            }
+            if (btnBack) btnBack.classList.add('xf-hidden');
+
+            // Restaurar paneles izquierdo y derecho de Nuevo Power
+            const secNP = $('section-details');
+            const secAces = $('section-aces-details');
+            if (secAces) secAces.classList.add('hidden');
+            if (secNP) secNP.classList.remove('hidden');
+
+            const btnS = $('top-btn-smilies');
+            const btnP = $('top-btn-pawns');
+            const btnF = $('top-btn-frames');
+            if (btnS) btnS.classList.remove('xf-hidden');
+            if (btnP) btnP.classList.remove('xf-hidden');
+            if (btnF) btnF.classList.toggle('xf-hidden', fState.npVisible.length === 0);
+
+            // Restaurar búsqueda de Nuevo Power
+            window.apiSearchData = savedNewPowerSearchData;
+            const searchInput = $('top-search');
+            if (searchInput && searchInput.value.trim()) {
+                window.doTopSearch(searchInput.value);
+            }
+
+            // Restaurar vista previa de Nuevo Power
+            const targetView = (savedNewPowerView === 'frames' && !fState.npVisible.length) ? 'smilies' : savedNewPowerView;
+            window.switchRightView(targetView);
+        };
+
+        window.toggleAcesMode = function () {
+            if (window.currentMode === 'aces') {
+                window.exitAcesMode();
+                return;
+            }
+
+            // Guardar estado actual de Nuevo Power antes de entrar en ACES
+            savedNewPowerView = window.currentRightView || 'smilies';
+            savedNewPowerSearchData = Array.isArray(window.apiSearchData) ? window.apiSearchData : [];
+
+            window.currentMode = 'aces';
+            document.documentElement.setAttribute('data-mode', 'aces');
+
+            const btnAces = $('top-btn-aces');
+            const btnBack = $('top-btn-aces-back');
+            if (btnAces) {
+                btnAces.classList.add('xf-on');
+                btnAces.setAttribute('aria-pressed', 'true');
+            }
+            if (btnBack) btnBack.classList.remove('xf-hidden');
+
+            // Alternar columna izquierda: ocultar Nuevo Power, mostrar Nuevo ACES
+            const secNP = $('section-details');
+            const secAces = $('section-aces-details');
+            if (secNP) secNP.classList.add('hidden');
+            if (secAces) secAces.classList.remove('hidden');
+
+            const cw = $('content');
+            if (cw) cw.classList.remove('hidden');
+
+            // Sincronizar con datos ya cargados (si existen) y disparar carga/actualización
+            applyAcesFramesAndSync();
+            window.apiSearchData = aState.searchData;
+            const searchInput = $('top-search');
+            if (searchInput && searchInput.value.trim()) {
+                window.doTopSearch(searchInput.value);
+            }
+
+            loadAcesFramesJson(false, false);
+            loadAces(!aState.ok || !aState.data, false);
+        };
+
+        // Re-render de Frames al cambiar de idioma (etiquetas localizables)
+        const baseToggleLang = window.toggleLanguage;
+        window.toggleLanguage = function () {
+            baseToggleLang();
+            if (window.currentMode === 'aces') {
+                if (aState.hasFrames) {
+                    renderFramesIntoGrid(fState.acesVisible, 'aces-frames-grid');
+                    fState.acesRenderedLang = currentLang;
+                    if (window.currentRightView === 'frames') updatePaginationUI();
+                }
+            } else if (fState.npVisible.length) {
+                if (window.currentRightView === 'frames') {
+                    renderFramesIntoGrid(fState.npVisible, 'frames-grid');
+                    fState.npRenderedLang = currentLang;
+                    updatePaginationUI();
+                } else {
+                    fState.npRenderedLang = null;
+                }
+            }
+        };
+
+        // Hook al finalizar cargarDatos() de NewPower
+        window.onXatDataLoaded = function () {
+            savedNewPowerSearchData = Array.isArray(window.apiSearchData) ? window.apiSearchData : [];
+            if (fState.loaded) refreshNewPowerFramesUI();
+        };
+
+        // Inicialización silenciosa
+        loadFramesJson();
+        loadAcesFramesJson(false, true);
+        startAcesAutoRefresh();
+    })();
+  </script>
+</body>
+</html>
